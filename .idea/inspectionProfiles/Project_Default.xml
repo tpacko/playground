@@ -1,0 +1,44 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="matplotlib" />
+          <option value="opencv-python" />
+          <option value="Pillow" />
+          <option value="PyYAML" />
+          <option value="scipy" />
+          <option value="tqdm" />
+          <option value="opencv-contrib-python" />
+          <option value="typing" />
+          <option value="mrcfile" />
+          <option value="scikit-image" />
+          <option value="pandas" />
+          <option value="seaborn" />
+          <option value="requests" />
+          <option value="thop" />
+          <option value="keras" />
+          <option value="declxml" />
+          <option value="imgaug" />
+          <option value="shapely" />
+          <option value="attrs" />
+          <option value="onnxruntime" />
+          <option value="xmltodict" />
+          <option value="torchmetrics" />
+          <option value="lightning" />
+          <option value="torch" />
+          <option value="torchvision" />
+          <option value="flatbuffers" />
+          <option value="beautifulsoup4" />
+          <option value="setuptools" />
+          <option value="boto3" />
+          <option value="six" />
+          <option value="imageio" />
+          <option value="h5py" />
+          <option value="msgpack" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
