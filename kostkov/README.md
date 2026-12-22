@@ -32,7 +32,15 @@ npx playwright install chromium webkit    # jen poprvé
 npm run e2e                               # celé lekce a minihry v prohlížeči: tablet, počítač, telefon a Safari
 ```
 
+Na GitHubu totéž spouští workflow [kostkov](../.github/workflows/kostkov.yml) při každé změně v této složce na větvi `master` a v pull requestech.
+
 Přehled všech podob úloh je při `npm run dev` na `/gallery.html`, jedna úloha na `/gallery.html?mode=bridge`.
+
+## Nasazení
+
+Web běží na Cloudflare Workers jako statické soubory, nastavení je ve `wrangler.jsonc`. Cloudflare sleduje větev `master`, spustí `npm test && npm run build` a složku `dist/` nahraje přes `npx wrangler deploy`. Testy v prohlížeči nasazení nezastaví.
+
+Postup dětí je uložený pod adresou webu. Po změně adresy (jméno ve `wrangler.jsonc`, subdoména účtu, vlastní doména) začnou od nuly, dokud se na novou nepřenese záloha z koutku pro rodiče.
 
 ## Kde co je
 

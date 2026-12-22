@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // jméno je začátek adresy: kostkov.<účet>.workers.dev; musí být stejné jako projekt v Cloudflare
+  "name": "kostkov",
+  "compatibility_date": "2026-12-22",
+  "assets": { "directory": "./dist" },
+  // prázdný blok zapíná náhledy ostatních větví (wrangler preview)
+  "previews": {}
+}
