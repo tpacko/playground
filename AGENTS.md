@@ -15,6 +15,8 @@ This is a playground monorepo for experimenting with different techniques and pr
 ## Projects
 
 - `hyperneat-snake/`: GPU-batched HyperNEAT Snake evolution and board-size transfer experiments.
+- `flood-prep/`: Flood-preparation puzzle prototype (pygame + numpy virtual-pipe water sim).
+- `kostkov/`: Czech web game (PWA) that teaches children 6–9 arithmetic with blocks (Vite, TypeScript, Preact).
 
 ## Environment
 

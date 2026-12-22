@@ -1,0 +1,134 @@
+# Návrh hry Kostkov
+
+Zdroje a zjištění, ze kterých návrh vychází, jsou v [research.md](research.md).
+
+## Pro koho a proč
+
+Děti 6–9 let se mají naučit počítat přes představu, ne memorováním: jak se čísla skládají, co je násobek, jak intuitivně sčítat a odčítat. Hra začíná od nejjednoduššího, má kapitoly, klidný vizuální progres a album objevů, bez nátlaku ve stylu Duolinga. Stojí na aktuálním výzkumu.
+
+**Zadání:** hra pro vlastní děti doma; tablet i počítač, tablet musí fungovat samostatně; jedna stavebnice napříč hrou; první verze má všech 8 kapitol; každou kapitolu lze otevřít hned, bez dokazování. Dítě v prosinci 2026 počítá do 100 a zná násobky do 10, zatím pomalu.
+
+**Úspěch:** dítě vyřeší úlohu se zakrytými kostkami a na kostkách ukáže proč. **Neúspěch, i kdyby vše fungovalo:** hádá čísla kvůli odměně, nebo je ve stresu.
+
+## Jak se hraje
+
+**Jeden materiál:** kostka a tyč ze spojených kostek. Barva a vzor znamenají *část celku*, ne číslo. Pětku značí ryska na rámečku a ose, nikdy mezera uvnitř tyče.
+
+**Tři úrovně, pamatují se pro každou dovednost:**
+1. **Postav:** kostky jsou vidět, zápis vzniká vedle nich. Počet se vypíše až po odpovědi.
+2. **Představ si:** kostky zakryje krabice, dítě vidí jen změnu (tři odešly) a řekne, co je uvnitř. Pak se krabice zvedne. Hlavní mechanika pro představivost.
+3. **Zapiš:** jen čísla. Občas následuje „ukaž to“: dítě udělá řez, který zápisu odpovídá (8 + 5: pětku rozdělí na 2 a 3).
+
+Dvě správně bez nápovědy = o úroveň výš, dvě chyby po sobě = o úroveň níž.
+
+**Lekce, 3–5 minut:** napoprvé ukázka, pak 6 úloh (jedna s příběhem, obrázek je mimo plochu) a 1–2 úlohy na zopakování. V jedné lekci každé kapitoly je před úlohami ještě hraní nanečisto s jedním konkrétním cílem.
+
+**Dítě vždycky ví, co se učí, co má vidět a co je cíl** (doplněno 22. 12. 2026, první verze to neříkala a dítě zadáním nerozumělo):
+- **Ukázka před lekcí:** „Naučíš se …“ a jeden vyřešený příklad ve třech krocích, tempo určuje dítě. Sama se otevře jen napoprvé, přeskočit jde hned, vrátit se k ní jde kdykoli tlačítkem „Ukázka“. Její čísla se v lekci hned neptají.
+- **Zadání má dvě krátké části:** nahoře co je vidět, pod tím tučně co zjistit nebo udělat.
+- **Nic se neděje, dokud dítě čte.** Krabice se otevře až na klepnutí a hra předem řekne, že číslo se píše až potom.
+- **Věci vypadají podle toho, jak se jmenují.** Nůž je nakreslený jako nůž a klepnout jde i přímo na kostky, ne jen na tlačítko vedle nich.
+- **Po odpovědi jedna věta proč:** „9 + 1 = 10 a 10 + 6 = 16.“
+- **Na konci „Teď víš: …“**, stejná myšlenka jako v cíli, tentokrát jako závěr.
+
+**Chyba**, bez křížku a ztráty životů:
+1. **Důsledek odpovědi, ne správný výsledek.** Dítě opraví samo.
+2. **Strategie:** animace, např. dvě kostky přejdou do desítky, a k ní krátká rada. Zadání zůstává vidět.
+3. **Společně:** úloha se dořeší a vrátí se později.
+
+| Druh úlohy | Co se stane po první chybě |
+|---|---|
+| `see` vidím množství | postaví se řečený počet, obrázek se ukáže znovu |
+| `build` postav | hra řekne, kolik dítě opravdu postavilo |
+| `split` rozděl | části se přiloží k celku: mezera nebo přesah |
+| `fill` doplň desítku | v rámečku zůstane díra, nebo kostky přečnívají |
+| `jump` skok po ose | figurka dopadne tam, kam odpověď vede |
+| `place` odhad na ose | ukáže se, které číslo na tom místě bydlí |
+| `groups` stejné skupiny | tyče se seřadí na osu a konec nesedí |
+| `array` obdélník | řečený počet se nasype do obdélníku: díry nebo zbytek |
+| `share` rozděl spravedlivě | rozdá se podle odpovědi: někomu chybí, nebo zbývá |
+
+Se zavřenou krabicí se změna přehraje znovu. Kde se nic nemění (chybějící část, dvojnásobky, dělení na skupiny), objeví se odpověď dítěte čárkovaně vedle krabice.
+
+Odhad na ose se uzná i s malou odchylkou. Hra pak řekne „Skoro přesně“ a ukáže, kde číslo opravdu bydlí.
+
+## Kapitoly
+
+| # | Kapitola | Obor | Co dítě uvidí | Lekce |
+|---|---|---|---|---|
+| 1 | Kolik jich vidíš | 1–10 | množství najednou; 7 je 5 a 2 | do 5; kostky a prsty; 5 a něco; víc, míň, stejně; postav zpaměti |
+| 2 | Části a celek | do 10 | plus a minus jsou dva pohledy na totéž | rozděl tyč; všechny cesty k číslu; spojování; chybějící část; odebírání |
+| 3 | Cesta po ose | 0–20 | tyče na ose, skok, vzdálenost | kde bydlí číslo; deset a kousek; skok vpřed; skok zpět; jak daleko je od 8 k 11; odhad místa |
+| 4 | Přes desítku | do 20 | doplnit desítku a přidat zbytek | dvojice do 10; 9 + něco; 8 a 7 + něco; dvojnásobky a skoro dvojnásobky; odčítání přes 10 |
+| 5 | Desítky a jednotky | do 100 | deset kostek se spojí v tyč | svazování; čtení čísla; ± desítky; ± jednotky; přes desítku; osa do 100 |
+| 6 | Stejné skupiny | ×2, ×5, ×10 | násobek jako stejné tyče a stejné skoky | jsou stejné?; kolikrát kolik; po dvou; po pěti; po deseti |
+| 7 | Obdélníky | do 10 × 10 | otočení nic nemění, velký jde rozříznout | skupiny do obdélníku; otoč ho; ×3 a ×4; řez u pětky (×6, ×7); ×8 jako dvakrát ×4; ×9 jako ×10 bez jedné; čtverce |
+| 8 | Rozděl to | násobilka | dělení je obdélník s neznámou stranou | spravedlivé dělení; kolik skupin; chybějící strana; čtveřice příkladů; zbytek |
+
+Celkem 44 lekcí. Kapitoly 1–4 odhadem odpovídají 1. třídě, 5–6 druhé, 7–8 třetí. V kapitole 1 se kostky ukážou jen krátce, aby je dítě vidělo a nepočítalo; znovu si je ukáže, kolikrát chce.
+
+- **Vše je otevřené od začátku.** Dítě otevře kteroukoli kapitolu i lekci, nic neodemyká ani nedokazuje. Mapa jen zvýrazní doporučený další krok. Když se dítě v lekci opakovaně zasekne, hra nabídne starší lekci, která pomůže; odmítnout jde jedním klepnutím.
+- **Zvládnuto** znamená aspoň jednu úlohu na úrovni 2 nebo 3 vyřešenou napoprvé a bez nápovědy, a to v jiný den, než se dovednost objevila poprvé. Vidět je to na mapě a v rodičovském koutku.
+- **Opakování** sleduje 18 dovedností, ne lekce, v odstupech 1, 3, 7, 16 a 30 dní. Do lekce jdou nejvýš dvě, nejdéle čekající první. Opakuje se jen to, co už dítě hrálo; přeskočené kapitoly se nepřipomínají. Nezvládnutá úloha vrátí dovednost na další den.
+
+## Minihry
+
+Doplněno 22. 12. 2026 na přání: krátké hry na procvičení, ve kterých se příběh hraje počítáním. Otevřou se žlutým tlačítkem „Hry“ ve městě, obor si dítě vybere samo (do 10, do 20, do 100, krát, děleno).
+
+**Pravidlo výběru: velikost odpovědi rozhoduje, co se stane.** Málo, moc a přesně jsou tři různé děje, takže se dítě z následku dozví, kterým směrem se spletlo. Hra, ve které je příklad jen zámek před zábavou, sem nepatří.
+
+| Hra | Co dítě počítá | Málo | Moc | Přesně |
+|---|---|---|---|---|
+| Raketa | sedadla, sílu motoru, vzdálenost | nikdo se nevejde; raketa jen poskočí; nedoletí | prorazí střechu; zapíchne se do země; planetu mine | všichni sedí, vzlétne, přistane |
+| Hladový drak | výsledek, na který má drak chuť | dál mu kručí v břiše | nafoukne se jako balón | olízne se a zamává křídly |
+| Most k princezně | kostky nebo díly přes propast | žbluňk do vody | most se vyboulí a jede se zpátky | most sedí |
+| Kouzelný lektvar | složit množství z více surovin | kouzelník se zmenší | kotlík překypí | kouzlo |
+
+- **Kolo má pevný konec:** 6 příkladů, u lektvaru 4 recepty. Bez časovače, životů, skóre a sérií. Úspěch má být aspoň tak zábavný jako chyba, aby se nevyplácelo chybovat schválně.
+- **Chyba:** poprvé jen následek a nový pokus, podruhé se samy ukážou kostky se strategií, potřetí se příklad dořeší společně. U lektvaru kostky nejsou: dítě vidí součet, který namíchalo, a u použitých surovin i jejich výsledky.
+- **Příklady, které nevyšly,** se vrátí v některém dalším kole. Zmizí, jakmile vyjdou napoprvé. Rodič je vidí v koutku.
+- **Oddělené od lekcí.** Hry nemění úrovně, zvládnutí, opakování ani album. Jsou na procvičení, učí lekce.
+- **Drak je výběr ze čtyř možností,** jinde se odpověď staví nebo píše. Je to výjimka: házet jde jen něčím, co už na dece leží. Špatná jídla mají výsledky blízkých omylů a snězené jídlo zmizí, takže se hádáním dá projít nejvýš na tři pokusy.
+
+**Co dalšího by šlo** (seřazeno podle toho, jak dobře splní pravidlo výběru):
+
+| Nápad | Co by se počítalo | Málo a moc |
+|---|---|---|
+| Obchod s mincemi | zaplatit přesně, vrátit | prodavač čeká; peníze se kutálejí z pultu |
+| Houpačka s vahami | chybějící číslo, rovnost obou stran | převáží jedna nebo druhá strana |
+| Poklad na stovkové mapě | skoky o 10 a o 1 | kope se vedle, písek ukáže směr |
+| Vláček po desítkách | doplnit vagon do 10, do 100 | vagon nedojede; přetlačí vlak z kolejí |
+| Příšerky u stolu | dělení a zbytek | někdo nemá nic; zbytek ukradne myš |
+| Recept na dvakrát tolik | dvojnásobek a polovina | placatý dort; dort přes celou kuchyň |
+| Myslím si číslo | odhad, půlení intervalu | „přidej“, „uber“ (jde hrát i ve dvou bez obrazovky) |
+| Bubliny do 10 | dvojice do 10 | slabší: bublina buď praskne, nebo ne |
+
+Závody s časem, sbírání mincí a souboje na životy jsou vynechané záměrně, viz níže.
+
+## Telefon a velikost kostek
+
+Doplněno 22. 12. 2026: na telefonu byly kostky široké jen několik bodů a na šířku se hrát nedalo. Příčina byla pevná plocha 1000 × 400, která se celá zmenšila na šířku displeje.
+
+- **Plocha se řídí displejem.** Vykreslí se jen to, co úloha opravdu použije, a zvětší se na celé místo. Výřez se spočítá předem ze všech stavů úlohy, takže se při hraní nehýbe. Oddálí se, jen když je chybná odpověď delší než úloha.
+- **Na vysoké ploše jsou věci pod sebou,** které na široké stojí vedle sebe. Výjimka je porovnávání: otázka zní vlevo, nebo vpravo.
+- **Tlačítka mají velikost podle prstu,** ne podle kostek: aspoň 56 bodů, na vysoké ploše v řadě dole, na široké ve sloupci vlevo.
+- **Telefon na šířku** má kostky vlevo a zápis s číselnicí vpravo.
+- **Velikost kostek** (menší, střední, největší) volí rodič v koutku. Platí pro zařízení, ne pro dítě, proto není v profilu ani v záloze. Na telefonu je výchozí největší, jinde střední. Tablet na šířku se střední velikostí kreslí plochu stejně jako dřív.
+- **Mez:** osa do 20 má na šířku telefonu nastojato 20 dílků, víc než asi 15 bodů na kostku se nevejde. Otočení na šířku pomůže.
+
+## Progres a odměny
+
+- **Mapa městečka Kostkov.** Každá lekce přidá stavbu z kostek, zvládnutí ji ozelení. Nic nechátrá ani nemizí.
+- **Album objevů, 16 obrázků** za myšlenku nebo vytrvalost, ne za rychlost: „Všechny cesty k sedmičce“, „Otočený obdélník“, „Opravená chyba“. Klepnutí objev znovu přehraje.
+- **Přirozený konec** po dvou lekcích: nabídka odpočinku a karta „Zkus doma“. Hrát dál jde.
+- **Záměrně chybí:** série dnů, životy, žebříčky, časový limit na odpověď, náhodné odměny, měna, upozornění.
+
+## Rozhodnutí
+
+- **Bez časovaného procvičování.** [Průvodce WWC 2021](https://ies.ed.gov/ncee/wwc/practiceguide/26) ho přitom doporučuje a důkazy hodnotí jako silné. Přednost má představivost; plynulost má přijít ze strategií. Klidnou časovanou hru jde doplnit později.
+- **Samostatný tablet = veřejná adresa.** Hra je statický web, který se nainstaluje na plochu a pak běží i bez sítě. Neobsahuje žádné osobní údaje, přezdívky a postup zůstávají v zařízení. Dokud není zveřejněná, běží z počítače v domácí síti. Přes takovou adresu (http) ji prohlížeč nedovolí nainstalovat na tabletu ani na telefonu, koutek pro rodiče to vysvětlí.
+- **Postup** má každé zařízení vlastní, přenese se zálohou do souboru. Safari maže data webů po 7 dnech bez návštěvy, [aplikace na ploše mají výjimku](https://webkit.org/tracking-prevention/), proto hra k instalaci vyzve. Postup ze Safari se na plochu sám nepřenese, proto je lepší přidat hru na plochu dřív, než dítě začne hrát. Dvě otevřená okna si postup předávají.
+- **Profily:** až 6, přezdívka a figurka. Rodičovský koutek (podržet 3 s) ukáže zvládnuté dovednosti, velikost kostek, hraní bez internetu a zálohu.
+- **Málo čtení:** ovládání předvede animovaná ruka, cíl řekne krátký text a český hlas zařízení ho přečte. Bez českého hlasu zůstane jen text a úplný nečtenář pak potřebuje někoho vedle sebe.
+- **Odpověď** se staví nebo píše na velké číselnici, ne výběrem z možností. Jediná výjimka je minihra s drakem.
+- **Technika:** Vite, TypeScript, Preact, SVG, Pointer Events, Web Audio. Písma i zvuky jsou součástí hry.

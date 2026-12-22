@@ -1,0 +1,26 @@
+:root {
+  /* Stavebnice: dvě barvy částí, volené tak, aby se lišily i při barvosleposti */
+  --a: #2b59c3;
+  --a-dark: #1f4299;
+  --a-light: #6f95ea;
+  --b: #ffb000;
+  --b-dark: #cc8500;
+  --b-light: #ffd373;
+  --whole: #9fb1c9;
+  --ink: #17264d;
+  --ink-soft: #52628a;
+  /* Podložka stavebnice a obloha */
+  --plate: #ffffff;
+  --sky: #cfe9f7;
+  --sky-deep: #a9d6ee;
+  --grass: #7cc576;
+  --grass-dark: #55a052;
+  --grass-deep: #3d8040;
+  --go: #12805c;
+  --go-dark: #0b5e43;
+  --rose: #e0567a;
+  --box: #0f8b9a;
+  --box-dark: #0a6672;
+  --font-num: 'Rubik Variable', 'Rubik', system-ui, sans-serif;
+  --font-text: 'Andika', 'Rubik Variable', system-ui, sans-serif;
+}

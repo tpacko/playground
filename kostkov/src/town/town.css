@@ -1,0 +1,59 @@
+/* Klidový stav je vždy konečný stav: bez animací je všechno na svém místě. */
+.town-island,
+.town-single {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.town-ring {
+  fill: none;
+  stroke: var(--b);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .town-ring {
+    animation: town-pulse 1.8s ease-in-out infinite;
+  }
+
+  .town-drop {
+    animation: town-drop 0.9s both;
+  }
+}
+
+@keyframes town-pulse {
+  50% {
+    stroke-width: 7;
+    stroke-opacity: 0.45;
+  }
+}
+
+@keyframes town-drop {
+  0% {
+    transform: translateY(-120px);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  76% {
+    transform: translateY(-9px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  90% {
+    transform: translateY(0);
+  }
+  95% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
