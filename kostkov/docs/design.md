@@ -92,6 +92,22 @@ Doplněno 22. 12. 2026 na přání: krátké hry na procvičení, ve kterých se
 - **Oddělené od lekcí.** Hry nemění úrovně, zvládnutí, opakování ani album. Jsou na procvičení, učí lekce.
 - **Drak je výběr ze čtyř možností,** jinde se odpověď staví nebo píše. Je to výjimka: házet jde jen něčím, co už na dece leží. Špatná jídla mají výsledky blízkých omylů a snězené jídlo zmizí, takže se hádáním dá projít nejvýš na tři pokusy.
 
+## Obchod
+
+Doplněno 24. 12. 2026: první svět, ve kterém je počítání samotná hra. Čísla do 100, žádné nové učivo.
+
+**Myšlenka, na kterou má dítě přijít samo:** když jednotky dojdou, jde rozlomit desítku; když se jich nasbírá deset, jsou z nich zase jedna desítka. To je odčítání a sčítání přes desítku, jen o něm nikdo nemluví jako o příkladu.
+
+- **Peněženka** má desítky (sloupce) a jednotky (volné kostky), všechno modré. Co leží na pultu, je žluté: barva i tady znamená část celku jako v lekcích, ne řád. Rozlomená desítka proto nezmění barvu, jen se rozpadne. Peněženka není odměna ani měna, kterou by šlo šetřit: každé přání začíná s novou.
+- **Přání** je cíl, ke kterému vede víc cest: „Kup si tři věci“, „Nakup tak, aby ti nezbylo vůbec nic“, „Nakup tak, aby ti zbylo přesně 10“. Dítě vybírá z regálu, co chce, a plánuje, jestli to vyjde.
+- **Platí se rukou a přesně,** prodavač nemá drobné. Dítě klepáním dává na pult desítky a jednotky. Chybí-li jednotky, musí na to, že desítku jde rozlomit. Hra to nikdy neudělá za něj: poprvé se jen zeptá „Kde vezmeš další?“. Žádné přání nejde splnit bez rozlomené desítky, hlídají to testy.
+- **Nic není chyba.** Věc jde kdykoli vrátit, peníze se vrátí do peněženky a jednotek je v ní najednou třeba 13: deset z nich jde svázat do desítky. Samo se to stane, až když by jich bylo přes 20.
+- **Hra pojmenuje, co se stalo, až potom:** „52 − 17 = 35. Jedna desítka se rozlomila na 10 jednotek.“
+- **Rada** ukáže jednu věc, která k přání vede.
+- **Koupené věci** se objeví v pokoji dítěte a zůstanou tam, i v záloze a v účtu. Věcí je dvanáct a obchod nabízí napřed ty, které v pokoji chybí.
+- **Návštěva** má tři přání a pevný konec. První tři návštěvy mají v peněžence do 56 a čtyři věci na výběr, další do 96 a šest věcí.
+- **Na lekce nesahá:** nemění úrovně, opakování ani seznam těžkých příkladů.
+
 **Co dalšího by šlo** (seřazeno podle toho, jak dobře splní pravidlo výběru):
 
 | Nápad | Co by se počítalo | Málo a moc |

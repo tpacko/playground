@@ -1,6 +1,6 @@
 # Kostkov
 
-Webová hra pro děti 6–9 let. Počty se v ní vidí a staví z kostek: skládání čísel, sčítání a odčítání, násobky, násobení a dělení. Osm kapitol, 44 lekcí a čtyři minihry na procvičení, všechno otevřené od začátku. Po instalaci na plochu běží i bez sítě. Kdo chce, založí si účet (přezdívka a PIN) a postup s ním jde na každé zařízení.
+Webová hra pro děti 6–9 let. Počty se v ní vidí a staví z kostek: skládání čísel, sčítání a odčítání, násobky, násobení a dělení. Osm kapitol, 44 lekcí, čtyři minihry na procvičení a obchod, kde se platí desítkami a jednotkami, všechno otevřené od začátku. Po instalaci na plochu běží i bez sítě. Kdo chce, založí si účet (přezdívka a PIN) a postup s ním jde na každé zařízení.
 
 Proč hra vypadá, jak vypadá, je v [docs/design.md](docs/design.md), výzkum v [docs/research.md](docs/research.md), účty v [docs/ucty.md](docs/ucty.md).
 
@@ -28,9 +28,9 @@ Postup se ukládá v zařízení. Stavitel s účtem ho má i v databázi: hra t
 
 ```
 npm run typecheck
-npm test                                  # úlohy, úvodní hraní, minihry, úrovně, opakování, záloha, účty
+npm test                                  # úlohy, úvodní hraní, minihry, obchod, úrovně, opakování, záloha, účty
 npx playwright install chromium webkit    # jen poprvé
-npm run e2e                               # celé lekce a minihry v prohlížeči: tablet, počítač, telefon a Safari
+npm run e2e                               # celé lekce, minihry a obchod v prohlížeči: tablet, počítač, telefon a Safari
 ```
 
 Na GitHubu totéž spouští workflow [kostkov](../.github/workflows/kostkov.yml) při každé změně v této složce na větvi `master` a v pull requestech.

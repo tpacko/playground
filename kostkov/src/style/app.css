@@ -253,6 +253,13 @@ section.ask .message { font-size: 1.1rem; }
   .choices .big { padding: 0.4rem 0.9rem; min-height: 58px; }
   .figure { min-width: 100px; min-height: 124px; padding: 0.4rem 0.5rem; }
   .town .top h1 { font-size: 1.5rem; }
+  .town .top, .town nav { flex-wrap: wrap; }
+}
+/* Telefon na výšku: čtyři tlačítka vedle sebe, ikona nad textem */
+@media (max-width: 599px) {
+  .town nav { width: 100%; gap: 0.5rem; }
+  .town nav .tool { flex: 1; flex-direction: column; justify-content: center; gap: 0; padding: 0.2rem; font-size: 0.9rem; line-height: 1.1; }
+  .town nav .install { flex: 1 0 100%; min-height: 48px; font-size: 1rem; }
 }
 /* Telefon: lekce jako řádky */
 @media (max-width: 599px), (max-height: 499px) {

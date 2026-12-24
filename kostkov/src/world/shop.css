@@ -1,0 +1,80 @@
+/* Obchod: regál nebo pult nahoře, peněženka pořád dole */
+.shop .aid { margin-left: auto; }
+.shop .work { background: #fff3dc; padding: 10px; }
+.shop .write { min-height: 74px; }
+/* dole zůstává stejně místa i po nákupu, regál nesmí poskočit */
+.shop .dock { min-height: 218px; }
+.shop .write:not(:has(.message, .eq)) { visibility: hidden; }
+.shop .price { padding: 0 0.5em; border-radius: 10px; background: #fff; border: 3px solid var(--ink); font-family: var(--font-num); font-weight: 700; font-size: 1.7rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.shop .pic { display: block; flex: 1; min-height: 0; width: 100%; }
+
+.rack { display: grid; height: 100%; gap: 10px; }
+.rack.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+.rack.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.good { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; padding: 12px 8px; border-radius: 18px; background: #fffaf0; box-shadow: inset 0 -10px 0 #d9a56e; padding-bottom: 20px; }
+.good:active:not(:disabled) { transform: translateY(3px); }
+.good.mine { background: #e4f4ea; box-shadow: inset 0 -10px 0 var(--go), 0 0 0 4px var(--go); }
+.good.mine .pic { opacity: 0.55; }
+.good .tag { position: absolute; top: 10px; right: 10px; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--go); color: #fff; font-family: var(--font-num); font-weight: 600; font-size: 0.95rem; }
+.shop .hint-on { animation: nudge 1s 3 ease-in-out; box-shadow: 0 0 0 6px var(--rose); }
+@keyframes nudge { 50% { transform: scale(1.05); } }
+
+.counter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: minmax(0, 1fr) auto; gap: 10px; height: 100%; }
+.buying { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 0; }
+.buying .price { font-size: 2.6rem; }
+.till { grid-row: span 2; display: flex; align-items: stretch; justify-content: center; gap: 14px; min-height: 0; padding: 14px; border-radius: 16px; background: #fffaf0; box-shadow: inset 0 0 0 4px #e6cf9a; }
+.counter .other { justify-self: center; background: #fff; }
+
+.heap { display: flex; align-items: center; justify-content: center; min-width: 64px; min-height: 0; padding: 8px 12px; border-radius: 14px; touch-action: manipulation; }
+.heap:not(:disabled):active { background: rgb(43 89 195 / 0.12); }
+.pile { display: block; height: 100%; max-width: 100%; min-height: 0; }
+.pile .empty { fill: none; stroke: #b9c9de; stroke-width: 1; stroke-dasharray: 3 2.4; }
+.pile .drop { animation: drop 0.22s backwards ease-out; }
+@keyframes drop { from { opacity: 0; transform: translateY(-9px); } }
+.purse { display: grid; grid-template-columns: auto auto auto; align-items: center; justify-content: center; gap: 12px 18px; width: 100%; max-width: 760px; padding: 10px 16px; border-radius: 22px; background: #fff; box-shadow: 0 6px 0 #a5bdd8; }
+.purse .heap { height: 192px; background: #eef4fb; box-shadow: 0 4px 0 #c3d3e8; }
+.purse .heap:active { transform: translateY(3px); box-shadow: 0 1px 0 #c3d3e8; }
+.purse .swap { background: #eef4fb; }
+.purse .swap:disabled { opacity: 0.45; }
+
+.room { display: flex; flex-direction: column; gap: 14px; }
+.room-pic { flex: 1; min-height: 0; width: 100%; max-height: calc(100vh - 230px); border-radius: 22px; }
+.room-text { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 1.6rem; text-align: center; }
+.put { animation: put 0.6s 0.3s both cubic-bezier(0.3, 1.5, 0.5, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes put { from { opacity: 0; transform: scale(0.2); } }
+
+@media (max-width: 599px), (max-height: 499px) {
+  .shop .work { padding: 6px; }
+  .shop .write { min-height: 58px; }
+  .shop .dock { min-height: 200px; }
+  .rack { gap: 6px; }
+  .good { padding: 6px 4px 12px; gap: 3px; border-radius: 13px; box-shadow: inset 0 -6px 0 #d9a56e; }
+  .good.mine { box-shadow: inset 0 -6px 0 var(--go), 0 0 0 3px var(--go); }
+  .good .tag { top: 5px; right: 5px; font-size: 0.8rem; padding: 0.1rem 0.5rem; }
+  .shop .price { font-size: 1.35rem; border-width: 2px; }
+  .buying .price { font-size: 1.8rem; }
+  .till { gap: 6px; padding: 8px; }
+  .heap { min-width: 57px; padding: 6px 8px; }
+  .purse { grid-template-columns: minmax(0, auto) auto; gap: 8px 10px; padding: 8px; border-radius: 16px; }
+  .purse .heap { height: 116px; }
+  .purse .swap { grid-column: 1 / -1; justify-content: center; }
+  .counter .other { font-size: 0.85rem; padding: 0 0.6rem; line-height: 1.15; }
+  .room-pic { flex: none; border-radius: 16px; max-height: none; }
+}
+/* na šířku tabletu a počítače stojí všechno v jedné řadě, obrázky pak zůstanou velké */
+@media (min-height: 500px) and (orientation: landscape) {
+  .rack.n6 { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+}
+@media (max-width: 599px) and (orientation: portrait) {
+  .rack.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 499px) and (orientation: landscape) {
+  .shop .purse .heap { height: min(112px, 32vh); }
+  .shop .dock { min-height: 0; }
+  .shop .write:not(:has(.message, .eq)) { visibility: visible; }
+  .room { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .room .top { width: 100%; }
+  .room-pic { flex: 1.6; max-height: calc(100vh - 100px); }
+  .room-text { flex: 1; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .pile .drop, .put, .shop .hint-on { animation: none; } }

@@ -34,7 +34,8 @@ export function Town({ profile, go, install, stored }: TownProps) {
         <h1>Kostkov</h1>
         <small class="version">verze {__VERSION__}</small>
         <nav>
-          {install && <button type="button" class="tool" onClick={install}>Přidat na plochu</button>}
+          {install && <button type="button" class="tool install" onClick={install}>Přidat na plochu</button>}
+          <button type="button" class="tool to-shop" onClick={() => go('obchod')}><Icon id="bag" />Obchod</button>
           <button type="button" class="tool to-games" onClick={() => go('hry')}><Icon id="dice" />Hry</button>
           <button type="button" class="tool" onClick={() => go('album')}><Icon id="book" />Album</button>
           <button type="button" class="round" onClick={() => go('rodic')} aria-label="Pro rodiče"><Icon id="parent" /></button>

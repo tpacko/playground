@@ -34,6 +34,7 @@ export function merge(base: Profile, next: Profile): Profile {
     ...next, id: base.id, name: base.name, skills,
     lessons: join(base.lessons, next.lessons, Math.max),
     games: join(base.games, next.games, Math.max),
+    room: join(base.room, next.room, Math.max),
     album: join(base.album, next.album, Math.min),
     guided: all(base.guided, next.guided),
     modes: all(base.modes, next.modes),

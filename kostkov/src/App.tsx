@@ -12,6 +12,7 @@ import { Parent } from './screens/Parent';
 import { Profiles } from './screens/Profiles';
 import { ChapterScreen, Town } from './screens/Town';
 import { useRoute, useSave } from './store';
+import { ShopScreen } from './world/Shop';
 
 interface InstallEvent extends Event { prompt: () => Promise<void> }
 
@@ -60,6 +61,7 @@ export function App() {
   }
   if (name === 'hotovo' && lesson) return <Done id={lesson.id} found={found} profile={profile} today={dayOf(new Date())} rest={played.current > 0 && played.current % REST_EVERY === 0} go={go} />;
   if (name === 'kapitola' && CHAPTERS[Number(id) - 1]) return <ChapterScreen id={Number(id)} profile={profile} go={go} />;
+  if (name === 'obchod') return <ShopScreen key={profile.id} profile={profile} update={update} go={go} />;
   if (name === 'hry') return <GamesMenu profile={profile} go={go} />;
   const game = name === 'hra' ? gameById(id) : undefined;
   if (game) return <GameScreen key={profile.id + game.id} game={game} profile={profile} update={update} go={go} />;

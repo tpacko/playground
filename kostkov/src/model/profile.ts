@@ -45,6 +45,8 @@ export interface Profile {
   gameTopic: string | null;
   /** příklady, které v minihrách nevyšly napoprvé, nejnovější první */
   tough: string[];
+  /** věci z obchodu, které už stojí v pokoji, a kolikrát je dítě koupilo */
+  room: Record<string, number>;
 }
 
 export interface Save { version: number; profiles: Profile[]; current: string | null }
@@ -57,7 +59,7 @@ export const emptySave = (): Save => ({ version: VERSION, profiles: [], current:
 export function newProfile(id: string, name: string, figure: string): Profile {
   return {
     id, name, figure, voice: true, sound: true,
-    lessons: {}, skills: {}, album: {}, guided: [], modes: [], homeCard: 0, recent: null, games: {}, gameTopic: null, tough: [],
+    lessons: {}, skills: {}, album: {}, guided: [], modes: [], homeCard: 0, recent: null, games: {}, gameTopic: null, tough: [], room: {},
   };
 }
 
@@ -152,6 +154,7 @@ export function readProfile(x: unknown): Profile | null {
     games: numbers(x.games),
     gameTopic: typeof x.gameTopic === 'string' ? x.gameTopic : null,
     tough: Array.isArray(x.tough) ? x.tough.filter((m): m is string => typeof m === 'string').slice(0, MAX_TOUGH) : [],
+    room: numbers(x.room),
   };
 }
 
