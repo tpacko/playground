@@ -37,7 +37,7 @@ export function Town({ profile, go, install, stored }: TownProps) {
         </nav>
       </header>
       {!stored && <p class="warn">Pro rodiče: postup se tu neukládá. Zkontrolujte, jestli nemáte otevřené anonymní okno.</p>}
-      {needsHomeScreen() && <p class="warn">Pro rodiče: než začnete hrát, přidejte hru na plochu (Sdílet, pak Přidat na plochu) a spouštějte ji odtamtud. Safari může postup po týdnu bez hraní smazat a na plochu ho přenese jen záloha.</p>}
+      {needsHomeScreen() && <p class="warn">Pro rodiče: než začnete hrát, přidejte hru na plochu (Sdílet, pak Přidat na plochu) a spouštějte ji odtamtud. Safari může postup po týdnu bez hraní smazat a na plochu ho přenese jen účet nebo záloha.</p>}
       <div class="districts">
         {CHAPTERS.map((c) => {
           const here = next?.id.split('.')[0] === String(c.id);

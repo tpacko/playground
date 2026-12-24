@@ -1,0 +1,11 @@
+CREATE TABLE accounts (
+  id TEXT PRIMARY KEY,
+  name_key TEXT NOT NULL UNIQUE,
+  salt TEXT NOT NULL,
+  pin_hash TEXT NOT NULL,
+  token TEXT NOT NULL UNIQUE,
+  profile TEXT NOT NULL,
+  rev INTEGER NOT NULL DEFAULT 1,
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
+);

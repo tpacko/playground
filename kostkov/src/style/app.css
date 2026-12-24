@@ -42,6 +42,10 @@ button:disabled { cursor: default; }
 .figure.on { background: #fff; box-shadow: 0 0 0 5px var(--a); }
 .figure.new b { display: grid; place-items: center; width: 110px; height: 110px; border-radius: 26px; border: 5px dashed var(--ink-soft); font-size: 3rem; font-weight: 500; color: var(--ink-soft); }
 .name { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: center; font-family: var(--font-num); font-weight: 600; }
+.fields { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 1.6rem; }
+.profiles .hint, .profiles .warn { max-width: 44rem; margin: 0; }
+.profiles .row { justify-content: center; }
+.name.pin input { width: 8rem; }
 .name input { min-height: 64px; width: 13rem; padding: 0 1rem; border: 4px solid var(--ink); border-radius: 14px; background: #fff; font-family: var(--font-text); }
 
 /* Město */
@@ -181,6 +185,9 @@ section.ask .message { font-size: 1.1rem; }
 .columns section .sizes [aria-checked='true'] { background: var(--a); color: #fff; }
 .size-demo { height: 220px; border: 2px solid #e2eaf4; border-radius: 14px; padding: 6px; }
 .size-demo .stage { width: 100%; height: 100%; }
+.account { display: grid; gap: 0.6rem; justify-items: start; }
+.account .name { justify-content: flex-start; }
+.account .name input { min-height: 56px; }
 .confirm { background: #fff3cf; border-radius: 14px; padding: 1rem; display: grid; gap: 0.8rem; }
 
 @media (max-width: 900px), (max-height: 700px) {

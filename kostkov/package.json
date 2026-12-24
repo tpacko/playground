@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "server": "npm run build && wrangler d1 migrations apply kostkov --local && wrangler dev --port 4190",
     "play": "npm run build && vite preview --host --port 4180",
     "preview": "vite preview --port 4180",
     "typecheck": "tsc --noEmit",

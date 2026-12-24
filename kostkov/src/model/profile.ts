@@ -129,7 +129,8 @@ function readSkill(x: unknown): SkillState | null {
 const numbers = (x: unknown): Record<string, number> =>
   isObj(x) ? Object.fromEntries(Object.entries(x).filter((e): e is [string, number] => isNum(e[1]))) : {};
 
-function readProfile(x: unknown): Profile | null {
+/** Přečte postup jednoho stavitele, odkudkoli přišel. Nesmysly zahodí. */
+export function readProfile(x: unknown): Profile | null {
   if (!isObj(x) || typeof x.id !== 'string' || typeof x.name !== 'string') return null;
   const p = newProfile(x.id, x.name.slice(0, 20), typeof x.figure === 'string' ? x.figure : 'liska');
   const skills: Profile['skills'] = {};

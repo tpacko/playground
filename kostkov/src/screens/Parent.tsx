@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import type { Accounts, Failed } from '../account';
 import { hasVoice } from '../audio/speech';
 import { CHAPTERS, LESSONS, SKILL_NAMES } from '../content/chapters';
 import { parseSave, type Profile, type Save } from '../model/profile';
@@ -9,6 +10,7 @@ import { offlineState } from '../offline';
 import type { Size } from '../stage/fit';
 import { cubeSize, setCubeSize, SIZES } from '../stage/size';
 import { Stage } from '../stage/Stage';
+import { AccountSection, Trouble } from './Account';
 import { Icon } from './icons';
 
 const HELP: Record<1 | 2 | 3, string> = { 1: 'kostky jsou vidět', 2: 'kostky zakryje krabice', 3: 'jen zápis' };
@@ -39,7 +41,7 @@ function Offline({ install }: { install: (() => void) | null }) {
       <h2>Hraní bez internetu</h2>
       {state === 'installed' && <p>Hra je na ploše a běží i bez internetu.</p>}
       {state === 'insecure' && <p>Z téhle adresy hru nainstalovat nejde. Začíná na http:// a prohlížeče dovolí uložit hru do zařízení jen z adresy https://. Tady hra běží, jen dokud je zapnutý počítač, ze kterého se načítá.</p>}
-      {state === 'apple' && <p>V Safari klepněte na Sdílet a pak na Přidat na plochu. Hru potom spouštějte z plochy. Dosavadní postup tam přenese jen záloha.</p>}
+      {state === 'apple' && <p>V Safari klepněte na Sdílet a pak na Přidat na plochu. Hru potom spouštějte z plochy. Dosavadní postup tam přenese jen účet nebo záloha.</p>}
       {state === 'browser' && (install
         ? <><p>Přidejte hru na plochu a poběží i bez internetu.</p><button type="button" class="big" onClick={install}>Přidat na plochu</button></>
         : <p>V nabídce prohlížeče vyberte Nainstalovat aplikaci nebo Přidat na plochu. Hra pak poběží i bez internetu.</p>)}
@@ -64,13 +66,14 @@ function Gate({ onOpen, onBack }: { onOpen: () => void; onBack: () => void }) {
   );
 }
 
-interface Props { save: Save; profile: Profile; change: (fn: (s: Save) => Save) => void; update: (fn: (p: Profile) => Profile) => void; go: (path: string) => void; install: (() => void) | null }
+interface Props { save: Save; profile: Profile; accounts: Accounts; change: (fn: (s: Save) => Save) => void; update: (fn: (p: Profile) => Profile) => void; go: (path: string) => void; install: (() => void) | null }
 
-export function Parent({ save, profile, change, update, go, install }: Props) {
+export function Parent({ save, profile, accounts, change, update, go, install }: Props) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
   const [pending, setPending] = useState<Save | null>(null);
   const [removing, setRemoving] = useState(false);
+  const [failed, setFailed] = useState<Failed | null>(null);
   if (!open) return <Gate onOpen={() => setOpen(true)} onBack={() => go('mesto')} />;
 
   const download = () => {
@@ -88,6 +91,10 @@ export function Parent({ save, profile, change, update, go, install }: Props) {
     if (!s || s.profiles.length === 0) { setPending(null); setNote('Tenhle soubor není záloha Kostkova. Vyberte soubor, který začíná „kostkov-zaloha“.'); return; }
     setNote('');
     setPending(s);
+  };
+  const away = async (job: Accounts['leave']) => {
+    const r = await job(profile.id);
+    if (r.ok) go('stavitele'); else setFailed(r);
   };
   const skills = [...new Set(LESSONS.map((l) => l.skill))].filter((id) => profile.skills[id]);
   const chapterOfSkill = (id: SkillId) => CHAPTERS.find((c) => c.lessons.some((l) => l.skill === id))!;
@@ -119,6 +126,7 @@ export function Parent({ save, profile, change, update, go, install }: Props) {
         <section>
           <h2>Jak pomoct</h2>
           <p>Ptejte se: „Jak na to jdeš?“ nebo „Jak to vypadá v krabici?“ Odpověď je zajímavější než výsledek. Prsty jsou v pořádku. Rychlost hra neměří a nemusíte ji hlídat ani vy.</p>
+          <AccountSection profile={profile} accounts={accounts} />
           <h2>Nastavení</h2>
           <label class="switch"><input type="checkbox" checked={profile.sound} onChange={(e) => { const sound = e.currentTarget.checked; update((p) => ({ ...p, sound })); }} />Zvuky</label>
           <label class="switch"><input type="checkbox" checked={profile.voice} onChange={(e) => { const voice = e.currentTarget.checked; update((p) => ({ ...p, voice })); }} />Číst pokyny nahlas</label>
@@ -126,7 +134,7 @@ export function Parent({ save, profile, change, update, go, install }: Props) {
           <CubeSize />
           <Offline install={install} />
           <h2>Záloha</h2>
-          <p>Postup je jen v tomhle zařízení. Souborem ho přenesete jinam.</p>
+          <p>Postup všech stavitelů z tohoto zařízení v jednom souboru. U stavitele s účtem se záloha s účtem spojí, postup zpátky nevrátí.</p>
           <div class="row">
             <button type="button" class="big" onClick={download}>Uložit zálohu</button>
             <label class="big file">Obnovit ze zálohy<input type="file" accept="application/json,.json" onChange={(e) => { void upload(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }} /></label>
@@ -142,7 +150,17 @@ export function Parent({ save, profile, change, update, go, install }: Props) {
           )}
           {note && <p class="note" role="status">{note}</p>}
           <h2>Smazat stavitele</h2>
-          {removing ? (
+          {removing && accounts.saved(profile.id) !== null ? (
+            <div class="confirm">
+              <p>Stavitele {profile.name} můžete odebrat jen odsud, nebo smazat celý účet i s městem a albem na všech zařízeních.</p>
+              {failed && <p role="alert"><Trouble of={failed} /></p>}
+              <div class="row">
+                <button type="button" class="big" onClick={() => void away(accounts.leave)}>Odebrat odsud</button>
+                <button type="button" class="big danger" onClick={() => void away(accounts.remove)}>Smazat celý účet</button>
+                <button type="button" class="big" onClick={() => { setRemoving(false); setFailed(null); }}>Nechat</button>
+              </div>
+            </div>
+          ) : removing ? (
             <div class="confirm">
               <p>Smaže se město i album, které patří staviteli {profile.name}. Vrátit to jde jen ze zálohy.</p>
               <div class="row">

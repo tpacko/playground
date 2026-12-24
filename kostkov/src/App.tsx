@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { useAccounts } from './account';
 import { setSound } from './audio/sound';
 import { CHAPTERS, lessonById } from './content/chapters';
 import { dayOf } from './model/profile';
@@ -18,6 +19,7 @@ const REST_EVERY = 2;
 
 export function App() {
   const { save, change, update, stored } = useSave();
+  const accounts = useAccounts(save, change);
   const [route, go] = useRoute();
   const [found, setFound] = useState<string[]>([]);
   const [install, setInstall] = useState<InstallEvent | null>(null);
@@ -36,7 +38,7 @@ export function App() {
   const [name, id] = route;
   if (!profile || name === 'stavitele') {
     return (
-      <Profiles save={save}
+      <Profiles save={save} accounts={accounts}
         onPick={(pid) => { played.current = 0; change((s) => ({ ...s, current: pid })); go('mesto'); }}
         onCreate={(p) => { played.current = 0; change((s) => ({ ...s, profiles: [...s.profiles, p], current: p.id })); go('mesto'); }} />
     );
@@ -61,6 +63,6 @@ export function App() {
   const game = name === 'hra' ? gameById(id) : undefined;
   if (game) return <GameScreen key={profile.id + game.id} game={game} profile={profile} update={update} go={go} />;
   if (name === 'album') return <Album profile={profile} open={id} go={go} />;
-  if (name === 'rodic') return <Parent save={save} profile={profile} change={change} update={update} go={go} install={add} />;
+  if (name === 'rodic') return <Parent key={profile.id} save={save} profile={profile} accounts={accounts} change={change} update={update} go={go} install={add} />;
   return <Town profile={profile} go={go} stored={stored} install={add} />;
 }
