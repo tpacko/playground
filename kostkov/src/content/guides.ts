@@ -29,17 +29,17 @@ export const GUIDES: Record<string, Guide> = {
     goal: 'poznat malý počet jedním pohledem', learned: 'Pár kostek poznáš hned, i bez počítání po jedné.',
     spec: { mode: 'flash', n: [4, 0] },
     frames: [
-      f('Krabice se otevře jen na chvilku. Takhle uvidíš kostky.', {}),
-      f('Pak se zavře. Kolik jich v ní bylo?', { step: 1 }),
-      f('Byly tam 2 a 2. Dohromady 4, to je odpověď.', { open: true }, [2, 'a', 2, 'je', 4]),
+      f('Kolik je tu kostek? Zkus je nepočítat po jedné.', {}),
+      f('Nahoře jsou 2 a dole taky 2.', {}, [2, 'a', 2]),
+      f('2 a 2 jsou 4. Tohle číslo potom napíšeš.', { open: true }, [2, 'a', 2, 'je', 4]),
     ],
   },
   '1.2': {
     goal: 'poznat počet prstů jedním pohledem', learned: 'Celá ruka je 5. Zbylé prsty k ní jen přidáš.',
     spec: { mode: 'flash', n: [8, 2] },
     frames: [
-      f('Krabice se otevře. Na jedné ruce je 5 prstů, na druhé 3.', {}),
-      f('Pak se zavře. Pamatuj si: celá ruka a 3.', { step: 1 }),
+      f('Kolik je to prstů? Celá ruka má vždycky 5.', {}),
+      f('Na druhé ruce jsou 3. Celá ruka a 3.', {}, [5, 'a', 3]),
       f('5 a 3 je 8. S kostkami je to stejné.', { plan: 1 }, [5, '+', 3, '=', 8]),
     ],
   },
@@ -62,12 +62,12 @@ export const GUIDES: Record<string, Guide> = {
     ],
   },
   '1.5': {
-    goal: 'zapamatovat si počet a postavit stejný', learned: 'Počet si zapamatuješ líp jako obrázek: třeba pět a dva.',
-    spec: { mode: 'build', n: [7, 1] }, level: 2,
+    goal: 'postavit počet a hned poznat, že sedí', learned: 'Počet poznáš podle obrázku: třeba 7 je celá řada a 2.',
+    spec: { mode: 'build', n: [7, 1] },
     frames: [
-      f('Krabice se na chvilku otevře. Je v ní 5 a 2 kostky.', {}),
-      f('Zavře se. Klepáním na kostku postavíš stejný počet.', { step: 1, v: 7 }, undefined, true),
-      f('Je to stejně: 5 a 2 je 7.', { open: true, v: 7 }, [5, '+', 2, '=', 7]),
+      f('Máme postavit 7. Nemusíme počítat po jedné.', {}, [7]),
+      f('Nejdřív celá horní řada, to je 5.', { v: 5 }, [5], true),
+      f('Dolů patří ještě 2. 5 a 2 je 7.', { v: 7, open: true }, [5, '+', 2, '=', 7], true),
     ],
   },
 
@@ -94,8 +94,8 @@ export const GUIDES: Record<string, Guide> = {
     spec: { mode: 'join', n: [4, 3] },
     frames: [
       f('Tady jsou 4 modré a 3 žluté kostky.', {}, [4, 'a', 3]),
-      f('Spojíme je do jedné tyče. Tomu se říká plus.', { open: true }, [4, '+', 3]),
-      f('V rámečku je to vidět hned: 5 a 2 je 7.', { plan: 1 }, [4, '+', 3, '=', 7]),
+      f('Klepáním je spojíme do jedné tyče. Tomu se říká plus.', { v: 3 }, [4, '+', 3], true),
+      f('V rámečku je to vidět hned: 5 a 2 je 7.', { v: 3, plan: 1 }, [4, '+', 3, '=', 7]),
     ],
   },
   '2.4': {
@@ -112,8 +112,8 @@ export const GUIDES: Record<string, Guide> = {
     spec: { mode: 'take', n: [8, 3] },
     frames: [
       f('Máme 8 kostek.', {}, [8]),
-      f('3 kostky odejdou. Tomu se říká minus.', { step: 1 }, [8, '−', 3]),
-      f('Zůstalo jich 5. Kdyby se 3 vrátily, bylo by jich zase 8.', { step: 1, open: true }, [8, '−', 3, '=', 5]),
+      f('Klepáním 3 odebereme. Tomu se říká minus.', { v: 3 }, [8, '−', 3], true),
+      f('Zůstalo jich 5. Kdyby se 3 vrátily, bylo by jich zase 8.', { v: 3, open: true }, [8, '−', 3, '=', 5]),
     ],
   },
 
@@ -131,8 +131,8 @@ export const GUIDES: Record<string, Guide> = {
     spec: { mode: 'teen', n: [4] },
     frames: [
       f('Plný rámeček je vždycky 10. Ten počítat nemusíš.', {}, [10]),
-      f('Ve druhém rámečku jsou ještě 4.', { plan: 1 }, [10, '+', 4]),
-      f('10 a 4 je 14.', { open: true }, [10, '+', 4, '=', 14]),
+      f('Vedle něj dáme ještě 4.', { v: 4 }, [10, '+', 4], true),
+      f('10 a 4 je 14.', { v: 4, open: true }, [10, '+', 4, '=', 14]),
     ],
   },
   '3.3': {
@@ -241,8 +241,8 @@ export const GUIDES: Record<string, Guide> = {
     spec: { mode: 'tens', n: [34, 20] },
     frames: [
       f('Máme 34 kostek a přibude 20. To jsou 2 celé tyče.', {}, [34, '+', 20]),
-      f('Počítáme jen tyče: 3 a 2 je 5. To je padesát.', { plan: 1 }, [30, '+', 20, '=', 50]),
-      f('4 kostky zůstaly, jak byly. Je to 54.', { open: true }, [34, '+', 20, '=', 54]),
+      f('Přidáme jen tyče: 3 a 2 je 5. To je padesát.', { v: 2 }, [30, '+', 20, '=', 50], true),
+      f('4 kostky zůstaly, jak byly. Je to 54.', { v: 2, open: true }, [34, '+', 20, '=', 54]),
     ],
   },
   '5.4': {
@@ -250,8 +250,8 @@ export const GUIDES: Record<string, Guide> = {
     spec: { mode: 'ones', n: [43, 5] },
     frames: [
       f('Máme 43 kostek a přibude 5.', {}, [43, '+', 5]),
-      f('Tyče necháme být. Počítáme jen kostky: 3 a 5 je 8.', { plan: 1 }, [3, '+', 5, '=', 8]),
-      f('40 a 8 je 48.', { open: true }, [43, '+', 5, '=', 48]),
+      f('Tyče necháme být. Počítáme jen kostky: 3 a 5 je 8.', { v: 5 }, [3, '+', 5, '=', 8], true),
+      f('40 a 8 je 48.', { v: 5, open: true }, [43, '+', 5, '=', 48]),
     ],
   },
   '5.5': {
@@ -259,8 +259,8 @@ export const GUIDES: Record<string, Guide> = {
     spec: { mode: 'cross', n: [38, 5] },
     frames: [
       f('Máme 38 kostek a přibude 5.', {}, [38, '+', 5]),
-      f('Dvě žluté doplní další tyč. Je to 40.', { plan: 1 }, [38, '+', 2, '=', 40]),
-      f('Zbyly 3. 40 a 3 je 43.', { plan: 2 }, [38, '+', 5, '=', 43]),
+      f('Dvě žluté doplní další tyč. Je to 40.', { v: 2 }, [38, '+', 2, '=', 40], true),
+      f('Zbyly 3. 40 a 3 je 43.', { v: 5 }, [38, '+', 5, '=', 43], true),
     ],
   },
   '5.6': {

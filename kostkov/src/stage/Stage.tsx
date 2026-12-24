@@ -59,7 +59,7 @@ function TapIcon({ t }: { t: Tap }) {
     const a = Math.min(u * 0.22, (u * 0.8) / n);
     return <g>{Array.from({ length: n }, (_, i) => {
       const along = (i - n / 2) * a;
-      return <Block key={i} c={{ id: 'i' + i, x: t.icon === 'ten' ? cx - a / 2 : cx + along, y: t.icon === 'ten' ? cy - 3 + along : cy - 3 - a / 2, s: a, part: 0 }} />;
+      return <Block key={i} c={{ id: 'i' + i, x: t.icon === 'ten' ? cx - a / 2 : cx + along, y: t.icon === 'ten' ? cy - 3 + along : cy - 3 - a / 2, s: a, part: t.part ?? 0 }} />;
     })}</g>;
   }
   if (t.icon === 'plate') {

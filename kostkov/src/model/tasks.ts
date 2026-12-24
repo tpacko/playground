@@ -127,7 +127,13 @@ export function maxV(t: Task): number {
     case 'fwd': case 'back': return 20;
     case 'dist': return Math.min(20 - a, b - a + 4);
     case 'pair10': return 10 - a + 3;
-    case 'bridge': case 'minus10': return b;
+    case 'bridge': case 'join': return b;
+    // při hraní nanečisto jde ubrat i moc a vrátit se
+    case 'take': case 'minus10': return t.free ? a : b;
+    case 'teen': return a;
+    case 'doubles': return a + b;
+    case 'tens': return Math.abs(b) / 10;
+    case 'ones': case 'cross': return Math.abs(b);
     case 'bundle': return Math.floor(a / 10);
     case 'read': return 9;
     case 'times': case 'skip': return a;
@@ -140,6 +146,9 @@ export function maxV(t: Task): number {
   }
 }
 
+/** Nejvyšší sloupec při rovnání: o jednu víc, než je kde na začátku, výš se plocha nedívá. */
+export const mostOf = (t: Task): number => Math.min(10, Math.max(t.n[1], t.n[3]) + 1);
+
 /** Klepnutí na plochu. Vrací nový stav, nebo stejný, když tah nejde. */
 export function act(t: Task, view: View, id: string): View {
   const v: View = { ...view, given: null };
@@ -151,7 +160,7 @@ export function act(t: Task, view: View, id: string): View {
   else if (id === 'turn') v.v = v.v ? 0 : 1;
   else if (id[0] === '+' || id[0] === '-') {
     const i = Number(id.slice(1));
-    v.arr = v.arr.map((x, j) => (j === i ? Math.max(0, Math.min(10, x + (id[0] === '+' ? 1 : -1))) : x));
+    v.arr = v.arr.map((x, j) => (j === i ? Math.max(0, Math.min(mostOf(t), x + (id[0] === '+' ? 1 : -1))) : x));
   }
   return v;
 }

@@ -35,7 +35,7 @@ export function App() {
   useEffect(() => { scrollTo(0, 0); }, [route.join('/')]);
 
   const add = install ? () => { void install.prompt(); setInstall(null); } : null;
-  const [name, id] = route;
+  const [name, id, how] = route;
   if (!profile || name === 'stavitele') {
     return (
       <Profiles save={save} accounts={accounts}
@@ -45,8 +45,9 @@ export function App() {
   }
   const lesson = id ? lessonById(id) : undefined;
   if (name === 'lekce' && lesson) {
+    const hidden = how === 'bez-kostek';
     return (
-      <LessonScreen key={profile.id + lesson.id} lesson={lesson} profile={profile} today={dayOf(new Date())} update={update}
+      <LessonScreen key={profile.id + lesson.id + hidden} lesson={lesson} hidden={hidden} profile={profile} today={dayOf(new Date())} update={update}
         onLeave={() => go('kapitola/' + lesson.id.split('.')[0], true)}
         onHelper={(h) => go('lekce/' + h, true)}
         onDone={(f) => {
@@ -57,7 +58,7 @@ export function App() {
         }} />
     );
   }
-  if (name === 'hotovo' && lesson) return <Done id={lesson.id} found={found} profile={profile} rest={played.current > 0 && played.current % REST_EVERY === 0} go={go} />;
+  if (name === 'hotovo' && lesson) return <Done id={lesson.id} found={found} profile={profile} today={dayOf(new Date())} rest={played.current > 0 && played.current % REST_EVERY === 0} go={go} />;
   if (name === 'kapitola' && CHAPTERS[Number(id) - 1]) return <ChapterScreen id={Number(id)} profile={profile} go={go} />;
   if (name === 'hry') return <GamesMenu profile={profile} go={go} />;
   const game = name === 'hra' ? gameById(id) : undefined;

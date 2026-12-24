@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerRight, answerWrong, newPlayer, next, openLesson, playLesson, shown, type Shown } from './play';
+import { answerRight, answerWrong, newPlayer, next, openHidden, openLesson, playLesson, shown, type Shown } from './play';
 
 /** Hraje bez chyby, dokud nepřijde hledaná úloha. */
 async function until(page: Page, want: (t: Shown) => boolean): Promise<Shown> {
@@ -21,7 +21,8 @@ test('druhé otevřené okno nepřepíše postup prvního', async ({ page, conte
   await shown(other);
   await openLesson(page, '6.3');
   await playLesson(page);
-  await until(other, (t) => t.level === 2);
+  let tasks = 0;
+  await until(other, () => tasks++ === 2);
   const p = await saved(other);
   expect(p.lessons).toEqual({ '6.3': 1 });
   expect(Object.keys(p.skills).length).toBe(2);
@@ -31,7 +32,8 @@ test('dvojklik ani držený Enter neodešlou víc, než dítě chtělo', async (
   await newPlayer(page);
   await openLesson(page, '4.2');
   await shown(page);
-  await page.locator('.dock .go').dblclick();
+  await page.locator('.dock .pass').dblclick();
+  await expect(page.locator('main.guide')).toBeVisible();
   const t = await until(page, (x) => x.input === 'pad');
   await expect(page.locator('.write .message')).toHaveCount(0);
 
@@ -108,7 +110,7 @@ test('uznaný odhad na ose ukáže, kde číslo opravdu bydlí', async ({ page }
 
 test('po první chybě se zavřenou krabicí je odpověď vidět vedle ní', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '8.2');
+  await openHidden(page, '8.2');
   const t = await until(page, (x) => x.level === 2 && x.mode === 'chunk');
   // vedle krabice leží jedna vzorová tyč
   await expect(page.locator('.cube')).toHaveCount(t.n[0] + t.n[1]);
@@ -137,9 +139,13 @@ test('tlačítko zpět: z lekce do kapitoly, z ní do města, z objevu do alba',
   await expect(page.locator('main.town')).toBeVisible();
 });
 
-test('ukázka se napoprvé otevře sama, podruhé jen tlačítkem, a úloha pod ní zůstane', async ({ page }) => {
+test('ukázka se napoprvé otevře sama po hraní, podruhé jen tlačítkem, a úloha pod ní zůstane', async ({ page }) => {
   await newPlayer(page);
   await openLesson(page, '4.2');
+  await expect(page.locator('main.lesson[data-free="true"]')).toBeVisible();
+  await expect(page.locator('main.guide')).toHaveCount(0);
+  await shown(page);
+  await next(page);
   await expect(page.locator('main.guide')).toBeVisible();
   const t = await until(page, (x) => x.input === 'pad');
   await page.keyboard.type('1');
@@ -151,14 +157,15 @@ test('ukázka se napoprvé otevře sama, podruhé jen tlačítkem, a úloha pod 
   await expect(page.locator('main.lesson')).toHaveAttribute('data-n', t.n.join(','));
   await expect(page.locator('.eq .cell.active')).toHaveText('1');
   await page.reload();
-  await expect(page.locator('main.lesson')).toBeVisible();
+  await shown(page);
+  await next(page);
+  await expect(page.locator('main.lesson[data-free="false"]')).toBeVisible();
   await expect(page.locator('main.guide')).toHaveCount(0);
 });
 
-test('krabice se otevře, až když si o to dítě řekne', async ({ page }) => {
+test('krabice ve výzvě bez kostek se otevře, až když si o to dítě řekne', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '1.3');
-  await page.locator('.guide .skip').click();
+  await openHidden(page, '1.3');
   const main = page.locator('main.lesson');
   await expect(main).toHaveAttribute('data-wait', 'true');
   // ani po dlouhém čtení se nic nezmešká

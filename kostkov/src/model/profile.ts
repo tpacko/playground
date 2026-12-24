@@ -32,7 +32,6 @@ export interface Profile {
   skills: Partial<Record<SkillId, SkillState>>;
   /** objevy a den, kdy přibyly */
   album: Record<string, number>;
-  explored: number[];
   /** lekce, ke kterým už dítě vidělo ukázku */
   guided: string[];
   /** podoby úloh, které už dítě vyřešilo čistě */
@@ -58,7 +57,7 @@ export const emptySave = (): Save => ({ version: VERSION, profiles: [], current:
 export function newProfile(id: string, name: string, figure: string): Profile {
   return {
     id, name, figure, voice: true, sound: true,
-    lessons: {}, skills: {}, album: {}, explored: [], guided: [], modes: [], homeCard: 0, recent: null, games: {}, gameTopic: null, tough: [],
+    lessons: {}, skills: {}, album: {}, guided: [], modes: [], homeCard: 0, recent: null, games: {}, gameTopic: null, tough: [],
   };
 }
 
@@ -146,7 +145,6 @@ export function readProfile(x: unknown): Profile | null {
     sound: x.sound !== false,
     lessons: numbers(x.lessons),
     album: numbers(x.album),
-    explored: Array.isArray(x.explored) ? x.explored.filter(isNum) : [],
     guided: Array.isArray(x.guided) ? x.guided.filter((m): m is string => typeof m === 'string') : [],
     modes: Array.isArray(x.modes) ? x.modes.filter((m): m is string => typeof m === 'string') : [],
     homeCard: isNum(x.homeCard) ? x.homeCard : 0,

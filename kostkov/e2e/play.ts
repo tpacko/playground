@@ -15,7 +15,13 @@ export async function openLesson(page: Page, id: string) {
   await expect(page.locator('main.lesson')).toBeVisible();
 }
 
-/** Úloha, na kterou jde odpovědět: ukázku lekce přeskočí a ukázku úlohy si pustí. */
+/** Výzva bez kostek, i když ji hra ještě nenabídla. */
+export async function openHidden(page: Page, id: string) {
+  await page.goto('./#/lekce/' + id + '/bez-kostek');
+  await expect(page.locator('main.lesson')).toBeVisible();
+}
+
+/** Úloha, na kterou jde odpovědět, nebo úvodní hraní (free). Ukázku lekce přeskočí a ukázku úlohy si pustí. */
 export async function shown(page: Page): Promise<Shown> {
   const main = page.locator('main.lesson');
   await expect(main).toBeVisible();
@@ -78,7 +84,8 @@ export async function answerWrong(page: Page, t: Shown) {
   await type(page, t.answer.map((a) => a + 1));
 }
 
-export const next = (page: Page) => page.locator('.dock .go').click();
+/** Dál. Úvodní hraní jde i přeskočit. */
+export const next = (page: Page) => page.locator('.dock .go, .dock .pass').click();
 
 /** Odehraje celou lekci bez chyby a vrátí, co v ní bylo. */
 export async function playLesson(page: Page, onTask?: (t: Shown, i: number) => Promise<void>): Promise<Shown[]> {
@@ -89,7 +96,7 @@ export async function playLesson(page: Page, onTask?: (t: Shown, i: number) => P
     await onTask?.(t, i);
     if (!t.free) await answerRight(page, t);
     await next(page);
-    const over = await page.locator('main.done').or(page.locator('main.lesson.ask')).first().evaluate((e) => e.classList.contains('done'));
+    const over = await page.locator('main.done').or(page.locator('main.lesson.ask, main.guide')).first().evaluate((e) => e.classList.contains('done'));
     if (over) return all;
   }
   throw new Error('Lekce neskončila');

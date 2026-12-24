@@ -2,9 +2,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import * as sound from '../audio/sound';
 import { hasVoice, hush, onVoices, speak } from '../audio/speech';
 import { discovered } from '../content/album';
-import { chapterOf, lessonById, type Lesson } from '../content/chapters';
+import { lessonById, type Lesson } from '../content/chapters';
 import { goalOf } from '../content/guides';
-import { almost, because, consequence, EXPLORE, PRAISE, prompt, startText, story, strategyText, tie } from '../content/texts';
+import { almost, because, consequence, PRAISE, prompt, startText, story, strategyText, tie } from '../content/texts';
+import { TOYS } from '../content/toys';
 import { aside, equation, strategy } from '../model/eq';
 import type { Outcome } from '../model/levels';
 import { practise, setLevel, type Profile } from '../model/profile';
@@ -20,6 +21,8 @@ import { digitOf, Pad, typeInto } from './Pad';
 
 interface Props {
   lesson: Lesson;
+  /** dobrovolná výzva bez kostek */
+  hidden: boolean;
   profile: Profile;
   today: number;
   update: (fn: (p: Profile) => Profile) => void;
@@ -30,28 +33,28 @@ interface Props {
 
 type Phase = 'ask' | 'right' | 'solved';
 
-interface Play { view: View; typed: string[]; slot: number; tries: number; helped: boolean; phase: Phase; message: string }
+interface Play { view: View; typed: string[]; slot: number; tries: number; helped: boolean; phase: Phase; message: string; /** podoby, které se při hraní povedly */ hits: number[] }
 
 /** Když je co ukazovat, čeká se, až si to dítě pustí. */
 const startPlay = (t: Task): Play => ({
-  view: { ...initView(t), step: intro(t).length ? -1 : 0 }, typed: t.answer.map(() => ''), slot: 0, tries: 0, helped: false, phase: 'ask', message: '',
+  view: { ...initView(t), step: intro(t).length ? -1 : 0 }, typed: t.answer.map(() => ''), slot: 0, tries: 0, helped: false, phase: 'ask', message: '', hits: [],
 });
 
 const COMPARE = [
   { sign: '>', name: 'Víc je vlevo' }, { sign: '=', name: 'Je jich stejně' }, { sign: '<', name: 'Víc je vpravo' },
 ];
 
-export function LessonScreen({ lesson, profile, today, update, onDone, onLeave, onHelper }: Props) {
+export function LessonScreen({ lesson, hidden, profile, today, update, onDone, onLeave, onHelper }: Props) {
   const rng = Math.random;
-  const [session, setSession] = useState<Session>(() => startSession(lesson, profile, today, rng));
+  const [session, setSession] = useState<Session>(() => startSession(lesson, profile, today, rng, hidden));
   const task = session.task;
   const [play, setPlay] = useState<Play>(() => startPlay(task!));
   const [touched, setTouched] = useState(false);
   const [idle, setIdle] = useState(false);
   const [voice, setVoice] = useState(hasVoice);
   const [helperOff, setHelperOff] = useState(false);
-  // ukázka se napoprvé otevře sama, potom kdykoli tlačítkem
-  const [guide, setGuide] = useState<string | null>(() => (profile.guided.includes(lesson.id) ? null : lesson.id));
+  // ukázka se napoprvé otevře sama, až když si dítě s kostkami pohraje, potom kdykoli tlačítkem
+  const [guide, setGuide] = useState<string | null>(null);
   const found = useRef<string[]>([]);
   const praise = useMemo(() => PRAISE[session.done % PRAISE.length], [session.done]);
   const nextBtn = useRef<HTMLButtonElement>(null);
@@ -65,7 +68,10 @@ export function LessonScreen({ lesson, profile, today, update, onDone, onLeave, 
   const ready = view.step >= steps.length;
   const waiting = phase === 'ask' && view.step < 0;
   const tale = task?.story ? story(task) : null;
-  const text = !task ? '' : task.free ? EXPLORE[chapterOf(lesson.id).id] : tale?.text ?? prompt(task);
+  const toy = task?.free ? TOYS[task.lesson] : null;
+  const need = toy?.need ?? 1;
+  const seen = play.hits.length >= need;
+  const text = !task ? '' : toy ? toy.ask(task.n) : tale?.text ?? prompt(task);
   const cut = text.lastIndexOf('\n');
   const [see, todo] = [text.slice(0, Math.max(0, cut)), text.slice(cut + 1)];
 
@@ -155,23 +161,42 @@ export function LessonScreen({ lesson, profile, today, update, onDone, onLeave, 
 
   const go = () => {
     if (!task || calm) return;
-    const explored = task.free;
-    const chapter = chapterOf(lesson.id).id;
-    if (explored) update((p) => (p.explored.includes(chapter) ? p : { ...p, explored: [...p.explored, chapter] }));
-    const next = advance(session, explored ? 'helped' : outcomeOf(play), profile, rng);
+    const next = advance(session, task.free ? 'helped' : outcomeOf(play), profile, rng);
     setSession(next);
-    if (next.task) { setPlay(startPlay(next.task)); if (!explored) setTouched(false); return; }
-    update((p) => setLevel({ ...p, recent: lesson.id, lessons: { ...p.lessons, [lesson.id]: (p.lessons[lesson.id] ?? 0) + 1 } }, lesson.skill, next.level.level));
+    if (next.task) {
+      setPlay(startPlay(next.task));
+      setTouched(false);
+      if (task.free && !profile.guided.includes(lesson.id)) setGuide(lesson.id);
+      return;
+    }
+    update((p) => {
+      const q = { ...p, recent: lesson.id, lessons: { ...p.lessons, [lesson.id]: (p.lessons[lesson.id] ?? 0) + 1 } };
+      return hidden ? setLevel(q, lesson.skill, next.level.level) : q;
+    });
     sound.built();
     onDone(found.current);
   };
+
+  /** Při hraní hra sama pozná, že se to povedlo, a pojmenuje, co je vidět. Hrát dál jde i potom. */
+  const notice = (p: Play): Play => {
+    const key = task && toy ? toy.hit(task.n, p.view) : null;
+    if (!task || !toy || key === null || p.hits.includes(key) || p.hits.length >= need) return p;
+    const hits = [...p.hits, key];
+    const left = need - hits.length;
+    return { ...p, hits, message: left ? 'Máš ' + hits.length + ', zbývá najít ' + left + '.' : 'Máš to! ' + toy.aha(task.n, p.view) };
+  };
+  useEffect(() => {
+    if (!play.hits.length) return;
+    sound.right();
+    say(play.message);
+  }, [play.hits.length]);
 
   const tap = (id: string) => {
     if (!task || phase !== 'ask' || !ready) return;
     const next = act(task, view, id);
     setTouched(true);
     sound.tap(id.startsWith('add') || id[0] === '+' ? next.v % 11 : 0);
-    setPlay({ ...play, message: play.view.given ? '' : play.message, view: next });
+    setPlay(notice({ ...play, message: play.view.given ? '' : play.message, view: next }));
   };
   const move = (v: number, w: number) => {
     if (!task || phase !== 'ask' || !ready) return;
@@ -186,7 +211,7 @@ export function LessonScreen({ lesson, profile, today, update, onDone, onLeave, 
     if (!task || phase !== 'ask') return;
     setPlay((p) => {
       const next = release(task, p.view);
-      return next === p.view ? p : { ...p, view: next };
+      return notice(next === p.view ? p : { ...p, view: next });
     });
   };
   // všechny cesty nalezené
@@ -241,14 +266,14 @@ export function LessonScreen({ lesson, profile, today, update, onDone, onLeave, 
   const formula = <Eq toks={equation(task, view)} typed={play.typed} active={phase === 'ask' && !waiting && task.input === 'pad' ? play.slot : -1} answer={answer} onSlot={(slot) => setPlay({ ...play, slot })} />;
 
   return (
-    <main class={'lesson ' + phase} data-mode={task.mode} data-level={task.level} data-input={task.input} data-n={task.n.join(',')} data-answer={task.answer.join(',')} data-free={task.free} data-ready={ready && !calm} data-wait={waiting && !calm}>
+    <main class={'lesson ' + phase} data-mode={task.mode} data-level={task.level} data-input={task.input} data-n={task.n.join(',')} data-answer={task.answer.join(',')} data-free={task.free} data-seen={seen} data-ready={ready && !calm} data-wait={waiting && !calm}>
       <header class="top">
         <button type="button" class="round" onClick={onLeave} aria-label="Zpátky do města"><Icon id="back" /></button>
         <div class="track" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label="Postup v lekci">
           {Array.from({ length: total }, (_, i) => <i key={i} class={i < done ? 'on' : i === done ? 'now' : ''} />)}
         </div>
-        <span class="lesson-name">{task.review && <b>Vzpomeň si: </b>}{goalOf(task.lesson)}</span>
-        <button type="button" class="tool" onClick={() => { hush(); setGuide(task.lesson); }}><Icon id="help" size={26} />Ukázka</button>
+        <span class="lesson-name">{task.review && <b>Vzpomeň si: </b>}{toy ? 'Nejdřív si hraj' : goalOf(task.lesson)}</span>
+        {!toy && <button type="button" class="tool" onClick={() => { hush(); setGuide(task.lesson); }}><Icon id="help" size={26} />Ukázka</button>}
       </header>
 
       <section class="ask" aria-live="polite">
@@ -258,7 +283,7 @@ export function LessonScreen({ lesson, profile, today, update, onDone, onLeave, 
       </section>
 
       <section class={bare ? 'work bare' : 'work'}>
-        {bare ? formula : <Stage fit task={task} view={view} live={phase === 'ask' && ready} demo={(!touched && (done === 0 || task.free)) || idle} onTap={tap} onMove={move} onRelease={drop} />}
+        {bare ? formula : <Stage fit task={task} view={view} live={phase === 'ask' && ready} demo={(!touched && done <= 1) || (idle && !(toy && seen))} onTap={tap} onMove={move} onRelease={drop} />}
         <div class="tools">
           {canReplay && <button type="button" class="tool" onClick={() => setPlay({ ...play, message: '', view: { ...view, step: 0 } })}><Icon id="again" />Ještě jednou</button>}
           {canPeek && <button type="button" class="tool" onClick={() => setPlay({ ...play, helped: true, view: { ...view, help: true, step: steps.length } })}><Icon id="peek" />{task.level === 3 ? 'Ukázat kostky' : 'Nahlédnout'}</button>}
@@ -268,13 +293,13 @@ export function LessonScreen({ lesson, profile, today, update, onDone, onLeave, 
       <section class="write" aria-live="polite">
         {(!bare || side.length > 0) && <div class="sum">{!bare && formula}{side.length > 0 && <Eq toks={side} small />}</div>}
         {lines.some((l) => l.length) && <div class="steps">{lines.map((l, i) => <Eq key={i} toks={l} small />)}</div>}
-        {play.message && !hint && <p class={'message ' + phase}>{play.message}</p>}
+        {play.message && !hint && <p class={'message ' + (toy && seen ? 'right' : phase)}>{play.message}</p>}
         {waiting && !play.message && <p class="message">Nejdřív se podívej, {task.input === 'pad' ? 'číslo napíšeš potom' : task.input === 'choice' ? 'odpovíš potom' : 'stavět budeš potom'}.</p>}
       </section>
 
       <footer class="dock">
         {phase !== 'ask' || task.free ? (
-          <button type="button" key="go" class="big go" ref={nextBtn} aria-disabled={calm} onClick={go}>{task.free ? 'Mám to, jdeme na úlohy' : 'Dál'}<Icon id="next" /></button>
+          <button type="button" key="go" class={toy && !seen ? 'big pass' : 'big go'} ref={nextBtn} aria-disabled={calm} onClick={go}>{toy && !seen ? 'Přeskočit hraní' : 'Dál'}<Icon id="next" /></button>
         ) : waiting ? (
           <button type="button" key="start" class="big go start" ref={startBtn} aria-disabled={calm} onClick={begin}>{startText(task, play.tries > 0)}<Icon id="play" /></button>
         ) : task.input === 'choice' ? (

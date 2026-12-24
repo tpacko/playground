@@ -87,6 +87,7 @@ for (const [id, topic] of [['raketa', 'do20'], ['most', 'krat'], ['drak', 'krat'
   test('minihra ' + id + ': málo a moc mají jiný děj, potom přijde pomoc', async ({ page }) => {
     await newPlayer(page);
     await openGame(page, id, topic);
+    if (id !== 'lektvar') { await expect(page.locator('.cubes .cube').first()).toBeVisible(); await expect(page.locator('.cubes .eq')).toHaveCount(0); }
     await give(page, 'low');
     await expect(page.locator('.message')).toContainText(id === 'raketa' ? 'sedad' : 'málo');
     await expect(page.locator('.message')).toContainText('málo');
@@ -95,11 +96,11 @@ for (const [id, topic] of [['raketa', 'do20'], ['most', 'krat'], ['drak', 'krat'
     await expect(game(page)).toHaveAttribute('data-ready', 'true');
     await fits(page);
     if (id === 'lektvar') return;
-    // druhá chyba sama ukáže kostky a odpovědět jde i s nimi
-    await expect(page.locator('.cubes')).toBeVisible();
+    // druhá chyba ke kostkám sama přidá postup
+    await expect(page.locator('.cubes .eq').first()).toBeVisible();
     await give(page, 'ok');
     await expect(game(page)).toHaveAttribute('data-at', '1');
-    await expect(page.locator('.cubes')).toHaveCount(0);
+    await expect(page.locator('.cubes .eq')).toHaveCount(0);
     expect((await saved(page)).tough).toHaveLength(1);
   });
 }
@@ -133,12 +134,28 @@ test('jídlo jde drakovi hodit tažením a tah zpátky ho vrátí na deku', asyn
   await expect(game(page)).toHaveAttribute('data-verdict', 'ok');
 });
 
-test('Enter odešle napsané číslo, i když dítě předtím ukázalo a schovalo kostky', async ({ page }) => {
+test('s kostkami jde ve hře hýbat a jako pomoc se to nepočítá', async ({ page }) => {
+  await newPlayer(page);
+  await openGame(page, 'most', 'do20');
+  const at = () => page.locator('.cubes .cube').evaluateAll((all) => all.map((e) => (e as SVGElement).style.transform + e.getAttribute('transform')).join());
+  const before = await at();
+  // číselnice pod kostkami dál poslouchá klávesnici
+  for (let i = 0; i < 9; i++) await page.locator('.cubes [data-tap="add"]').click();
+  expect(await at()).not.toBe(before);
+  await fits(page);
+  await page.keyboard.type((await game(page).getAttribute('data-value'))!);
+  await page.keyboard.press('Enter');
+  await expect(game(page)).toHaveAttribute('data-verdict', 'ok');
+  await expect(game(page)).toHaveAttribute('data-at', '1', { timeout: 6000 });
+  expect((await saved(page)).tough).toEqual([]);
+});
+
+test('Enter odešle napsané číslo, i když dítě předtím ukázalo a schovalo postup', async ({ page }) => {
   await newPlayer(page);
   await openGame(page, 'raketa', 'do10');
-  await page.getByRole('button', { name: 'Ukázat kostky' }).click();
-  await expect(page.locator('.cubes')).toBeVisible();
-  await page.locator('.top').getByRole('button', { name: 'Schovat kostky' }).click();
+  await page.getByRole('button', { name: 'Jak na to' }).click();
+  await expect(page.locator('.cubes .eq').first()).toBeVisible();
+  await page.locator('.top').getByRole('button', { name: 'Schovat postup' }).click();
   await page.keyboard.type((await game(page).getAttribute('data-value'))!);
   await page.keyboard.press('Enter');
   await expect(game(page)).toHaveAttribute('data-verdict', 'ok');

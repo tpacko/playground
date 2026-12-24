@@ -135,7 +135,7 @@ export function BridgeGame(p: GameProps) {
   return (
     <GameFrame id="most" round={round} value={value} calm={play.calm} voice={p.voice} see={see} todo={todo} message={message}
       fact={fact} help={play.help} onHelp={play.toggleHelp} onLeave={p.onLeave} onAgain={p.onAgain}
-      scene={<Scene crop={round.phase === 'end' ? '210 -120 660 620' : '130 -90 690 620'}>{round.phase === 'end' ? <Free figure={p.figure} /> : <Crossing key={round.at} round={round} value={value} fact={fact} figure={p.figure} last={last} />}</Scene>}
+      scene={<Scene crop={round.phase === 'end' ? '210 -120 660 620' : '130 -10 690 460'} wide={round.phase === 'end' ? undefined : '130 0 690 420'}>{round.phase === 'end' ? <Free figure={p.figure} /> : <Crossing key={round.at} round={round} value={value} fact={fact} figure={p.figure} last={last} />}</Scene>}
       write={<Eq toks={[fact.a, fact.op, fact.b, '=', { slot: 0 }]} typed={[round.phase === 'act' ? String(round.given) : typing.typed]} active={round.phase === 'ask' ? 0 : -1} answer={round.verdict === 'ok' ? [value] : null} />}
       dock={<Pad off={round.phase !== 'ask'} empty={typing.typed === ''} calm={play.calm} onKey={typing.key} />}
       end={{ title: 'Princezna je venku!', text: 'Šest mostů drží. Kačena se nastěhovala do věže.' }} />

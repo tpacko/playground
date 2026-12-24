@@ -90,13 +90,12 @@ export function DragonGame(p: GameProps) {
       <g class="soar"><At x={540} y={330} s={0.82} r={-8}><At x={76} y={-184} r={6}><Hero id={p.figure} size={104} /></At><Dragon mood="happy flying" /></At></g>
     </Scene>
   ) : (
-    <Scene svg={svg} crop="350 -10 540 640">
+    <Scene svg={svg} crop="350 62 540 568">
       <Meadow />
       <g transform={'translate(' + ox + ' ' + oy + ')'}><path d="M24 176H392L412 396H2Z" fill="#fff" /><path d="M24 176H392L394 198H22ZM18 242H398L400 270H16ZM12 316H405L408 346H8Z" fill="#f6b8c6" opacity={0.7} /><path d="M96 176H140L132 396H80ZM228 176H272L280 396H228Z" fill="#f6b8c6" opacity={0.7} /></g>
+      {/* samotná bublina s příkladem a kostkami leží nad scénou, viz Cubes */}
       <g class={'bubble ' + (act ?? '')}>
         <circle cx={612} cy={92} r={7} fill="#fff" /><circle cx={594} cy={78} r={11} fill="#fff" />
-        <rect x={356} y={10} width={228} height={92} rx={40} fill="#fff" />
-        <text class="num" x={470} y={74} text-anchor="middle" font-size={52} fill="var(--ink)">{fact.a} {fact.op} {fact.b}</text>
       </g>
       <At x={770} y={374} s={0.94 + Math.min(round.at, 6) * 0.012}><Dragon key={round.at + '-' + round.tries + round.together} mood={act ? 'eats ' + act : round.verdict ? 'hungry' : ''} /></At>
       {act === 'low' && <g class="late-pop"><text class="num" x={560} y={306} font-size={38} fill="var(--ink)" transform="rotate(-8 560 306)">Krrr…</text></g>}

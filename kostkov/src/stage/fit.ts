@@ -98,10 +98,11 @@ function dock(taps: Tap[], w: number, h: number, tall: boolean): { taps: Tap[]; 
     let x = (w - taps.reduce((s, t) => s + size(t) + gap, -gap)) / 2;
     return { row: big + 8, col: 0, taps: taps.map((t) => { const z = size(t); const at = { ...t, x, y: h - big / 2 - z / 2 - 2, w: z, h: z }; x += z + gap; return at; }) };
   }
-  // čtyři tlačítka (desítky a jednotky) stojí ve dvou sloupcích
-  const cols = Math.ceil(taps.length / 2);
-  const y = (h - (taps.length > 1 ? big + gap + small : big)) / 2;
-  return { row: 0, col: cols * (big + gap), taps: taps.map((t, i) => { const z = size(t); return { ...t, x: 2 + Math.floor(i / 2) * (big + gap) + (big - z) / 2, y: i % 2 ? y + big + gap : y, w: z, h: z }; }) };
+  // čtyři tlačítka (desítky a jednotky) stojí ve dvou sloupcích; na nízké ploše u minihry se pod sebe nevejdou ani dvě
+  const rows = taps.length > 1 && h >= big + gap + small ? 2 : 1;
+  const cols = Math.ceil(taps.length / rows);
+  const y = (h - (rows > 1 ? big + gap + small : big)) / 2;
+  return { row: 0, col: cols * (big + gap), taps: taps.map((t, i) => { const z = size(t); return { ...t, x: 2 + Math.floor(i / rows) * (big + gap) + (big - z) / 2, y: rows > 1 ? (i % 2 ? y + big + gap : y) : (h - z) / 2, w: z, h: z }; }) };
 }
 
 /** Usadí úlohu na plochu w × h bodů. Bez rozměrů vrátí základní plochu W × H. Kde se jen kouká, tlačítka místo nezabírají (buttons = false). */

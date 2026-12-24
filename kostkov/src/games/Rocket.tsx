@@ -5,7 +5,7 @@ import { Pad } from '../screens/Pad';
 import { FIGURES, type FigureId } from '../town/Figure';
 import { At, Burst, Hero, HULL, PLANETS, Rocket, Tag } from './art';
 import { pickFacts, valueOf } from './facts';
-import { GameFrame, Scene, useRound, useTall, useTyping, type GameProps } from './play';
+import { GameFrame, Scene, useRound, useTyping, type GameProps } from './play';
 import { ratio, type Round } from './round';
 
 /** Každý let má tři výpočty. Velikost odpovědi vždycky řídí to, co se s raketou stane. */
@@ -72,7 +72,7 @@ function Launch({ round, value, figure }: { round: Round; value: number; figure:
       <Cloud x={230} y={150} /><Cloud x={790} y={180} s={0.9} />
       <g class="night"><Night /></g>
       <path d="M-1000 44H2000" stroke="var(--a)" stroke-width={4} stroke-dasharray="14 12" opacity={0.55} />
-      <Tag x={useTall() ? 310 : 90} y={44} text="vesmír" size={24} />
+      <Tag x={250} y={44} text="vesmír" size={24} />
       <Ground />
       <rect x={410} y={338} width={180} height={18} rx={6} fill="#6b7a96" />
       <At x={500} y={326}>
@@ -128,8 +128,8 @@ function Landed({ planets, figure }: { planets: number[]; figure: FigureId }) {
   );
 }
 
-/** Výřez každého obrazu pro displej nastojato. */
-const CROPS = ['40 -60 640 500', '230 -110 540 560', '-40 -160 860 760'];
+/** Výřez každého obrazu, aby se vedle něj vešly kostky. */
+const CROPS = ['40 10 640 400', '180 0 600 400', '-40 40 880 400'];
 
 export function RocketGame(p: GameProps) {
   const facts = useMemo(() => pickFacts(p.topic, 6, Math.random, p.tough), []);
@@ -147,7 +147,7 @@ export function RocketGame(p: GameProps) {
   return (
     <GameFrame id="raketa" round={round} value={value} calm={play.calm} voice={p.voice} see={step.see} todo={step.todo} message={message}
       fact={fact} help={play.help} onHelp={play.toggleHelp} onLeave={p.onLeave} onAgain={p.onAgain}
-      scene={<Scene crop={round.phase === 'end' ? '100 -140 800 700' : CROPS[i % 3]}>{round.phase === 'end' ? <Landed planets={planets} figure={p.figure} /> : <View key={round.at} round={round} value={value} figure={p.figure} planet={planet} />}</Scene>}
+      scene={<Scene crop={round.phase === 'end' ? '100 -140 800 700' : CROPS[i % 3]} wide={round.phase === 'end' ? undefined : CROPS[i % 3]}>{round.phase === 'end' ? <Landed planets={planets} figure={p.figure} /> : <View key={round.at} round={round} value={value} figure={p.figure} planet={planet} />}</Scene>}
       write={<Eq toks={[fact.a, fact.op, fact.b, '=', { slot: 0 }]} typed={[round.phase === 'act' ? String(round.given) : typing.typed]} active={round.phase === 'ask' ? 0 : -1} answer={round.verdict === 'ok' ? [value] : null} />}
       dock={<Pad off={round.phase !== 'ask'} empty={typing.typed === ''} calm={play.calm} onKey={typing.key} />}
       end={{ title: 'Dva lety, dvě planety!', text: 'Přistáli jste ' + PLANETS[planets[0]].on + ' a ' + PLANETS[planets[1]].on + '.' }} />

@@ -5,7 +5,7 @@ export const H = 400;
 /** 0 modrá část, 1 žlutá část, 2 odpověď dítěte, 3 celek */
 export type Part = 0 | 1 | 2 | 3;
 
-export interface Cube { id: string; x: number; y: number; s: number; part: Part; ghost?: boolean }
+export interface Cube { id: string; x: number; y: number; s: number; part: Part; ghost?: boolean; /** čeká, až na ni dítě klepne */ wait?: boolean }
 export interface Bar { id: string; x: number; y: number; w: number; h: number; part: Part; text?: string }
 export interface Slot { id: string; x: number; y: number; w: number; h: number; glow?: boolean }
 export interface Lid { id: string; x: number; y: number; w: number; h: number; closed: boolean; text?: string }

@@ -8,15 +8,44 @@ export type Tok = number | string | { slot: number } | { ask: number };
 
 const S0: Tok = { slot: 0 };
 
+/** Zápis při hraní nanečisto: říká, co právě leží na ploše, a mění se s každým tahem. */
+function live(t: Task, v: View): Tok[] {
+  const [a, b] = t.n;
+  const plus = (x: number, y: number): Tok[] => [x, '+', y, '=', x + y];
+  const minus = (x: number, y: number): Tok[] => [x, '−', y, '=', x - y];
+  switch (t.mode) {
+    case 'build': case 'where': return [v.v];
+    case 'cut': case 'ways': return v.v > 0 && v.v < a ? [a, '=', v.v, '+', a - v.v] : [a];
+    case 'join': case 'bridge': case 'pair10': case 'dist': case 'doubles': return plus(a, v.v);
+    case 'teen': return plus(10, v.v);
+    case 'missing': return plus(b, v.v);
+    case 'take': case 'minus10': return minus(a, v.v);
+    case 'fwd': return v.v === a ? [a] : v.v > a ? plus(a, v.v - a) : minus(a, a - v.v);
+    case 'bundle': return plus(v.v * 10, a - v.v * 10);
+    case 'read': return plus(v.v * 10, v.w);
+    case 'tens': return plus(a, v.v * 10);
+    case 'ones': case 'cross': return plus(a, v.v);
+    case 'equalize': return a === 2 ? [v.arr[0], v.arr[0] < v.arr[1] ? '<' : v.arr[0] > v.arr[1] ? '>' : '=', v.arr[1]] : [];
+    case 'times': case 'skip': case 'chunk': case 'rest': case 'side': return [v.v, '·', b, '=', v.v * b];
+    case 'grid': return [v.v, '·', v.w, '=', v.v * v.w];
+    case 'turn': return v.v ? [b, '·', a, '=', a * b] : [a, '·', b, '=', a * b];
+    case 'gridcut': return v.v > 0 && v.v < a ? [v.v, '·', b, '+', a - v.v, '·', b] : [a, '·', b];
+    case 'deal': return [a, ':', b];
+    // na ose by číslo prozradilo, co má dítě odhadnout
+    default: return [];
+  }
+}
+
 /** Zápis úlohy. */
 export function equation(t: Task, v: View): Tok[] {
+  if (t.free) return live(t, v);
   const [a, b, c] = t.n;
   const ans = t.answer[0];
   const out: Tok = t.input === 'pad' ? S0 : { ask: ans };
   switch (t.mode) {
     case 'flash': return [b === 2 ? 'Počet prstů:' : t.story ? 'Počet jablek:' : 'Počet kostek:', S0];
     case 'compare': return t.level === 3 || v.open ? [a, { ask: -1 }, b] : [];
-    case 'build': return t.free ? [v.v] : t.level === 1 || v.open ? [a] : [];
+    case 'build': return t.level === 1 || v.open ? [a] : [];
     case 'ways': return v.v > 0 && v.v < a ? [a, '=', v.v, '+', a - v.v] : [a];
     case 'cut': return [a, '=', b, '+', t.input === 'pad' ? S0 : { ask: a - b }];
     case 'join': return [a, '+', b, '=', S0];
@@ -24,31 +53,26 @@ export function equation(t: Task, v: View): Tok[] {
     case 'take': case 'minus10': return [a, '−', b, '=', S0];
     case 'where': case 'place': return [a];
     case 'teen': return [10, '+', a, '=', S0];
-    case 'fwd':
-      if (t.free) return v.v === a ? [a] : v.v > a ? [a, '+', v.v - a, '=', v.v] : [a, '−', a - v.v, '=', v.v];
-      return [a, '+', b, '=', out];
+    case 'fwd': return [a, '+', b, '=', out];
     case 'back': return [a, '−', b, '=', out];
     case 'dist': return [b, '−', a, '=', out];
     case 'pair10': return [a, '+', out, '=', 10];
-    case 'bridge': return t.free ? [a, '+', v.v, '=', a + v.v] : [a, '+', b, '=', S0];
+    case 'bridge': return [a, '+', b, '=', S0];
     case 'doubles': return [a, '+', a + b, '=', S0];
     case 'bundle': return t.level === 3 ? [a - (a % 10), '+', a % 10, '=', S0] : [t.story && t.level === 2 ? 'Počet korun:' : 'Počet kostek:', S0];
     case 'read':
-      if (t.free) return [v.v * 10, '+', v.w, '=', v.v * 10 + v.w];
       return t.level === 1 ? [a] : t.level === 3 ? [a - (a % 10), '+', a % 10, '=', S0] : [t.story ? 'Počet korun:' : 'Počet kostek:', S0];
     case 'tens': case 'ones': case 'cross': return [a, b > 0 ? '+' : '−', Math.abs(b), '=', S0];
     case 'equalize': return [];
-    case 'times': case 'skip': return t.free ? [v.v, '·', b, '=', v.v * b] : [a, '·', b, '=', S0];
+    case 'times': case 'skip': return [a, '·', b, '=', S0];
     case 'grid':
       if (t.input === 'pad') return [a, '·', b, '=', S0];
-      return t.free ? [v.v, '·', v.w, '=', v.v * v.w] : [v.v, '·', v.w, ...(v.open ? ['=', v.v * v.w] : [])];
+      return [v.v, '·', v.w, ...(v.open ? ['=', v.v * v.w] : [])];
     case 'turn': return [b, '·', a, '=', S0];
     case 'gridcut': return [a, '·', b, '=', S0];
     case 'gridShow': return [a, '·', b, '=', c, '·', b, '+', a - c, '·', b];
     case 'cutShow': return c > 0 ? [c, '+', a, '=', c, '+', b, '+', a - b] : [-c, '−', a, '=', -c, '−', b, '−', a - b];
-    case 'deal':
-      if (t.free) return [a, ':', b];
-      return [a, ':', b, '=', S0];
+    case 'deal': return [a, ':', b, '=', S0];
     case 'chunk': return [a, ':', b, '=', S0];
     case 'side': return [out, '·', b, '=', a];
     case 'family': {
@@ -65,6 +89,7 @@ export function equation(t: Task, v: View): Tok[] {
 export function aside(t: Task, v: View): Tok[] {
   const [a, b] = t.n;
   if (v.plan > 0 || t.level === 3 && !v.help) return [];
+  if (t.free) return t.mode === 'deal' ? ['každý má', v.v, ', zbytek', a - v.v * b] : [];
   if (t.mode === 'turn') return [a, '·', b, '=', a * b];
   if (t.mode === 'gridcut' && v.v > 0 && v.v < a && v.given === null) return [v.v, '·', b, '+', a - v.v, '·', b];
   if (t.mode === 'bridge' && v.v > 0 && !v.open) {
@@ -75,7 +100,13 @@ export function aside(t: Task, v: View): Tok[] {
   if (t.mode === 'minus10' && v.v > 0 && !v.open) {
     return v.v < a - 10 ? [a - v.v] : v.v === a - 10 ? [10] : [10, '−', v.v - (a - 10)];
   }
-  if (t.mode === 'deal' && t.free) return ['každý má', v.v, ', zbytek', a - v.v * b];
+  // zastávka na celé desítce i u velkých čísel
+  if (t.mode === 'cross' && t.level === 1 && v.v > 0 && !v.open) {
+    const u = a % 10;
+    const need = b > 0 ? 10 - u : u;
+    const ten = b > 0 ? a + need : a - u;
+    return v.v < need ? [b > 0 ? a + v.v : a - v.v] : v.v === need ? [ten] : [ten, b > 0 ? '+' : '−', v.v - need];
+  }
   return [];
 }
 

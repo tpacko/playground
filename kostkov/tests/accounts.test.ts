@@ -11,11 +11,11 @@ const kid = (over: Partial<Profile> = {}): Profile => ({ ...newProfile('p', 'Ani
 
 describe('slučování postupu', () => {
   it('lekce a hry vezmou vyšší počet, objevy dřívější den, seznamy všechno', () => {
-    const a = kid({ lessons: { '1.1': 3, '1.2': 1 }, games: { most: 1 }, album: { rez: D + 5 }, explored: [1], guided: ['1.1'], modes: ['grid'], homeCard: 2 });
-    const b = kid({ lessons: { '1.1': 1, '7.1': 1 }, games: { most: 4 }, album: { rez: D, oprava: D }, explored: [1, 7], guided: ['7.1'], modes: ['bridge'], homeCard: 1 });
+    const a = kid({ lessons: { '1.1': 3, '1.2': 1 }, games: { most: 1 }, album: { rez: D + 5 }, guided: ['1.1'], modes: ['grid'], homeCard: 2 });
+    const b = kid({ lessons: { '1.1': 1, '7.1': 1 }, games: { most: 4 }, album: { rez: D, oprava: D }, guided: ['7.1'], modes: ['bridge'], homeCard: 1 });
     expect(merge(a, b)).toMatchObject({
       lessons: { '1.1': 3, '1.2': 1, '7.1': 1 }, games: { most: 4 }, album: { rez: D, oprava: D },
-      explored: [1, 7], guided: ['1.1', '7.1'], modes: ['grid', 'bridge'], homeCard: 2,
+      guided: ['1.1', '7.1'], modes: ['grid', 'bridge'], homeCard: 2,
     });
   });
   it('dovednost platí z posledního cvičení a zvládnutá zůstane zvládnutá', () => {

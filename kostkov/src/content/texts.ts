@@ -39,6 +39,7 @@ export function prompt(t: Task): string {
   const together = 'Kolik jich je dohromady?';
   switch (t.mode) {
     case 'flash':
+      if (L === 1) return b === 2 ? 'Celá ruka má 5 prstů.\nKolik prstů vidíš dohromady?' : b === 1 ? 'V horní řadě je 5 kostek.\nKolik jich je dohromady?' : 'Podívej se na kostky.\nKolik jich je?';
       if (b === 2) return 'Krabice se na chvilku otevře.\nKolik prstů uvidíš?';
       return L === 3 && a > 1 ? 'V krabici jsou kostky a pak k nim další přibudou.\nKolik jich je nakonec dohromady?' : 'Krabice se na chvilku otevře.\nKolik kostek v ní uvidíš?';
     case 'compare': return L === 3 ? 'Porovnej dvě čísla.\nKteré je větší, nebo jsou stejná?' : L === 2 ? 'Obě krabice se na chvilku otevřou.\nVe které je víc kostek, nebo je jich stejně?' : 'Vlevo jsou modré kostky, vpravo žluté.\nKterých je víc, nebo je jich stejně?';
@@ -47,18 +48,18 @@ export function prompt(t: Task): string {
     case 'cut': return L === 1
       ? 'Tyč má ' + cubes(a) + '.\nOdřízni ' + count(b, 'modrou', 'modré', 'modrých') + ' a podívej se, kolik žlutých zbude.'
       : L === 2 ? 'Tyč má ' + cubes(a) + '. Krabice ji zakryje a vidět ' + plural(b, 'zůstane', 'zůstanou', 'zůstane') + ' jen ' + b + '.\nKolik jich je schovaných?' : 'Číslo ' + a + ' se rozdělilo na dvě části. Jedna je ' + b + '.\nKolik je ta druhá?';
-    case 'join': return (L === 1 ? 'Vidíš ' : L === 2 ? 'Do krabice dáme ' : 'Představ si ') + blue(a) + ' a ' + yellow(b) + '.\n' + together;
+    case 'join': return (L === 1 ? 'Vidíš ' : L === 2 ? 'Do krabice dáme ' : 'Představ si ') + blue(a) + ' a ' + yellow(b) + '.\n' + (L === 1 ? 'Klepáním dej žluté k modrým. ' : '') + together;
     case 'missing': return L === 1
       ? 'Horní tyč má ' + cubes(a) + ', dolní má jen ' + b + '.\nPřidej dolů kostky, které chybí.'
       : L === 2 ? 'Celá tyč má ' + cubes(a) + ', ale vidíš jen ' + b + '.\nKolik kostek je v krabici?' : 'Máš ' + cubes(b) + ' a chceš jich mít ' + a + '.\nKolik jich ještě chybí?';
     case 'take': case 'minus10':
-      if (L === 1 && t.mode === 'minus10') return 'Máš ' + cubes(a) + '.\nKlepáním jich ' + b + ' odeber. Kolik jich zůstane?';
+      if (L === 1) return 'Máš ' + cubes(a) + '.\nKlepáním jich ' + b + ' odeber. Kolik jich zůstane?';
       return L === 2
         ? 'V krabici ' + is(a) + ' ' + count(a, 'kostka', 'kostky', 'kostek') + ' a ' + leave(b) + '.\nKolik jich v krabici zůstane?'
-        : (L === 1 ? 'Máš ' : 'Představ si ') + cubes(a) + ' a ' + leave(b) + '.\nKolik jich zůstane?';
+        : 'Představ si ' + cubes(a) + ' a ' + leave(b) + '.\nKolik jich zůstane?';
     case 'where': return 'Figurka stojí na nule.\nDojdi s ní na číslo ' + a + '.';
     case 'place': return 'Na téhle cestě bydlí čísla od 0 do ' + b + '.\nDej vlaječku tam, kde asi bydlí ' + a + '.';
-    case 'teen': return (L === 3 ? 'Představ si ' : L === 2 ? 'V krabici uvidíš ' : 'Vidíš ') + blue(10) + ' a ' + yellow(a) + '.\n' + together;
+    case 'teen': return (L === 3 ? 'Představ si ' : L === 2 ? 'V krabici uvidíš ' : 'Vidíš ') + blue(10) + ' a ' + yellow(a) + '.\n' + (L === 1 ? 'Klepáním dej žluté vedle desítky. ' : '') + together;
     case 'fwd': case 'back': {
       const way = t.mode === 'fwd' ? 'dopředu' : 'dozadu';
       return L === 1
@@ -75,7 +76,7 @@ export function prompt(t: Task): string {
     case 'doubles':
       if (L === 2) return (b ? 'V krabici je o jednu kostku víc než nad ní.' : 'V krabici je stejně kostek jako nad ní.') + '\nKolik kostek je to dohromady?';
       if (L === 3) return 'Představ si ' + blue(a) + ' a ' + yellow(a + b) + '.\n' + together;
-      return (b ? 'Žlutých kostek je o jednu víc než modrých.' : 'Obě řady mají stejně kostek.') + '\n' + together;
+      return (b ? 'Žlutých kostek je o jednu víc než modrých.' : 'Modrých a žlutých kostek je stejně.') + '\nKlepáním dej žluté pod modré. ' + together;
     case 'bundle': case 'read':
       if (L === 3) return 'Představ si ' + parts(a) + '.\nKteré číslo to je?';
       if (L === 2) return 'Krabice se na chvilku otevře. Jsou v ní tyče po deseti a kostky.\nKolik kostek je to dohromady?';
@@ -83,7 +84,10 @@ export function prompt(t: Task): string {
     case 'tens': case 'ones': case 'cross': {
       const n = Math.abs(b);
       const start = L === 1 ? 'Máš ' + cubes(a) : L === 2 ? 'V krabici ' + is(a) + ' ' + count(a, 'kostka', 'kostky', 'kostek') : 'Představ si ' + cubes(a);
-      return b > 0 ? start + ' a ' + join(n) + ' ' + n + '.\nKolik jich bude?' : start + ' a ' + leave(n) + '.\nKolik jich zůstane?';
+      const what = t.mode === 'tens' ? 'žluté tyče' : 'žluté kostky';
+      return b > 0
+        ? start + ' a ' + join(n) + ' ' + n + '.\n' + (L === 1 ? 'Klepáním přidej ' + what + '. ' : '') + 'Kolik jich bude?'
+        : start + ' a ' + leave(n) + '.\n' + (L === 1 ? 'Klepáním odeber ' + what + '. ' : '') + 'Kolik jich zůstane?';
     }
     case 'equalize': return 'Jeden sloupec je jiný než ostatní.\nUprav ho, aby byly všechny stejné.';
     case 'times': return L === 1
@@ -137,19 +141,6 @@ export function startText(t: Task, again: boolean): string {
   // v příběhu je košík nebo talíř, ne krabice
   return t.story ? 'Podívat se' : t.mode === 'compare' ? 'Otevřít krabice' : 'Otevřít krabici';
 }
-
-/** Volné hraní má vždy jeden cíl, jen se nehodnotí. */
-const FREE = 'Zkus si to nanečisto, nic se nehodnotí.\n';
-export const EXPLORE: Record<number, string> = {
-  1: FREE + 'Zjisti, kolik kostek se vejde do rámečku.',
-  2: FREE + 'Zjisti, jak různě jde rozříznout tyč z deseti kostek.',
-  3: FREE + 'Doskoč s figurkou na číslo 10. Jak dlouhý to byl skok?',
-  4: FREE + 'Zjisti, kolik žlutých kostek zaplní rámeček.',
-  5: FREE + 'Postav číslo 25.',
-  6: FREE + 'Postav z tyčí po čtyřech přesně 12 kostek.',
-  7: FREE + 'Postav obdélník, který má 12 kostek.',
-  8: FREE + 'Rozdej kostky tak, aby žádná nezbyla.',
-};
 
 /** Proč to vyšlo: jedna věta po správné odpovědi, spojuje obrázek s číslem. */
 export function because(t: Task): string {

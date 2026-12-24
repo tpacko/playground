@@ -1,9 +1,10 @@
 import type { ComponentChildren, JSX, RefObject } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import * as sound from '../audio/sound';
 import { hasVoice, hush, onVoices, speak } from '../audio/speech';
 import { strategyText, tie } from '../content/texts';
 import { strategy } from '../model/eq';
+import { act, initView } from '../model/tasks';
 import { Eq } from '../screens/Eq';
 import { Icon } from '../screens/icons';
 import { digitOf, typeInto } from '../screens/Pad';
@@ -22,14 +23,14 @@ export interface GameProps {
   /** kolikáté kolo téhle hry to je, mění se podle něj planety a kouzla */
   nth: number;
   tough: string[];
-  /** vyřešený příklad; clean = napoprvé a bez kostek */
+  /** vyřešený příklad; clean = napoprvé a bez postupu */
   onSolved: (fact: Fact, clean: boolean) => void;
   onEnd: () => void;
   onAgain: () => void;
   onLeave: () => void;
 }
 
-/** Průběh kola i s časem. Druhá chyba sama ukáže kostky. */
+/** Průběh kola i s časem. Kostky jsou vidět pořád, druhá chyba k nim sama ukáže postup. */
 export function useRound(values: number[], onSolved: (at: number, clean: boolean) => void, onEnd: () => void) {
   const [round, setRound] = useState<Round>(() => startRound(values.length));
   const [help, setHelp] = useState(false);
@@ -98,21 +99,28 @@ export function useTyping(live: boolean, onOk: (n: number) => void) {
   return { typed, key };
 }
 
-/** Příklad na kostkách, stejně jako v lekcích. */
-function Cubes({ fact }: { fact: Fact }) {
-  const task = factTask(fact);
+/** Příklad na kostkách, stejně jako v lekcích. Leží vedle děje pořád a dítě s nimi hýbe samo; postup přidá až tlačítko nebo druhá chyba. */
+function Cubes({ fact, steps, live, title }: { fact: Fact; steps: boolean; live: boolean; title?: string }) {
+  // stejná úloha i po překreslení, jinak by se plocha pokaždé znovu usazovala
+  const task = useMemo(() => factTask(fact), [fact]);
   const lines = strategy(task);
-  const [plan, setPlan] = useState(1);
+  // řady krát leží na ploše všechny hned, prázdná plocha by nic neukázala
+  const [own, setOwn] = useState(() => (task.mode === 'times' ? cubesView(task, 0) : initView(task)));
+  const [plan, setPlan] = useState(0);
+  useEffect(() => { setPlan(steps ? 1 : 0); }, [steps, fact]);
   useEffect(() => {
-    if (plan >= lines.length) return;
+    if (!plan || plan >= lines.length) return;
     const id = setTimeout(() => setPlan(plan + 1), 1900);
     return () => clearTimeout(id);
   }, [plan]);
   return (
-    <div class="cubes" role="group" aria-label="Příklad na kostkách">
-      <p>{task.mode === 'gridcut' && task.n[2] > 0 ? 'Obdélník jde rozdělit na dva lehčí.' : strategyText(task)}</p>
-      <Stage fit task={task} view={cubesView(task, plan)} live={false} demo={false} />
-      <div class="steps">{lines.slice(0, plan).map((l, i) => <Eq key={i} toks={l} small />)}</div>
+    <div class={plan ? 'cubes steps-on' : 'cubes'} role="group" aria-label="Příklad na kostkách">
+      {title && <b class="num">{title}</b>}
+      {plan > 0 && <p>{task.mode === 'gridcut' && task.n[2] > 0 ? 'Obdélník jde rozdělit na dva lehčí.' : strategyText(task)}</p>}
+      <Stage fit task={task} view={plan ? cubesView(task, plan) : own} live={live && !plan} demo={false} size="large"
+        onTap={(id) => { if (!live || plan) return; const next = act(task, own, id); sound.tap(next.v % 11); setOwn(next); }}
+        onMove={(v, w) => { if (!live || plan || (own.v === v && own.w === w)) return; sound.tap(v % 11); setOwn({ ...own, v, w }); }} />
+      {plan > 0 && <div class="steps">{lines.slice(0, plan).map((l, i) => <Eq key={i} toks={l} small />)}</div>}
     </div>
   );
 }
@@ -167,16 +175,16 @@ export function GameFrame(p: FrameProps) {
         <div class="track" role="progressbar" aria-valuemin={0} aria-valuemax={round.total} aria-valuenow={round.at} aria-label="Postup ve hře">
           {Array.from({ length: round.total }, (_, i) => <i key={i} class={i < round.at ? 'on' : i === round.at ? 'now' : ''} />)}
         </div>
-        {fact && p.onHelp && !over && <button type="button" class="tool aid" disabled={round.phase !== 'ask'} onClick={() => p.onHelp!(!p.help)}><Icon id="help" size={26} />{p.help ? 'Schovat kostky' : 'Ukázat kostky'}</button>}
+        {fact && p.onHelp && !over && <button type="button" class="tool aid" disabled={round.phase !== 'ask'} onClick={() => p.onHelp!(!p.help)}><Icon id="help" size={26} />{p.help ? 'Schovat postup' : 'Jak na to'}</button>}
       </header>
       <section class="ask" aria-live="polite">
         {over ? <div class="task"><h1>{p.end.title}</h1><p class="see">{tie(p.end.text)}</p></div>
           : <div class="task"><p class="see">{tie(p.see)}</p><p class="do">{tie(p.todo)}</p></div>}
         {speaks && !over && <button type="button" class="round" onClick={() => speak(text)} aria-label="Přečíst nahlas"><Icon id="sound" /></button>}
       </section>
-      <section class="work scene-box">
+      <section class={fact && !over ? 'work scene-box with-cubes' : 'work scene-box'}>
         {p.scene}
-        {fact && p.help && round.phase === 'ask' && <Cubes key={round.at} fact={fact} />}
+        {fact && !over && <Cubes key={round.at} fact={fact} steps={p.help ?? false} live={round.phase === 'ask'} title={p.id === 'drak' ? fact.a + ' ' + fact.op + ' ' + fact.b : undefined} />}
       </section>
       <section class="write" aria-live="polite">
         {!over && p.write && <div class="sum">{p.write}</div>}
@@ -208,7 +216,10 @@ export function useTall(): boolean {
   return tall;
 }
 
-/** Plocha hry. Kreslí se na 1000 × 400, na displeji nastojato jen výřez s dějem. Pozadí přesahuje do všech stran. */
-export const Scene = ({ children, svg, crop }: { children: ComponentChildren; svg?: RefObject<SVGSVGElement | null>; crop?: string }) => (
-  <svg class="scene" viewBox={useTall() && crop ? crop : '0 0 1000 400'} ref={svg}>{children}</svg>
+/**
+ * Plocha hry. Kreslí se na 1000 × 400, na displeji nastojato jen výřez s dějem (crop).
+ * Kde vedle ní leží kostky, stačí i na šířku výřez (wide). Pozadí přesahuje do všech stran.
+ */
+export const Scene = ({ children, svg, crop, wide }: { children: ComponentChildren; svg?: RefObject<SVGSVGElement | null>; crop?: string; wide?: string }) => (
+  <svg class="scene" viewBox={(useTall() ? crop : wide) ?? '0 0 1000 400'} ref={svg}>{children}</svg>
 );

@@ -5,12 +5,39 @@ import { GAMES } from '../src/games/games';
 import { makeRecipe, makeRecipes, MAX_ITEMS, type PotionTopic } from '../src/games/recipes';
 import { answer, judge, MAX_TRIES, ratio, settle, startRound } from '../src/games/round';
 import { strategy } from '../src/model/eq';
+import { initView, maxV } from '../src/model/tasks';
 import { learnTough, MAX_TOUGH, newProfile, parseSave } from '../src/model/profile';
+import { extentOf, fit } from '../src/stage/fit';
 import { layout } from '../src/stage/layout';
 import { seeded } from './util';
 
 const ALL = Object.keys(TOPICS) as Topic[];
 const facts = (topic: Topic, n = 800) => { const rng = seeded(11); return Array.from({ length: n }, () => makeFact(topic, rng)); };
+
+describe('kostky vedle děje', () => {
+  // plochy naměřené v minihrách: tablet, telefon nastojato a na šířku, s postupem i bez
+  const PANELS = [[452, 423], [452, 352], [594, 168], [594, 120], [736, 263], [353, 173], [353, 134], [320, 121], [320, 86], [195, 229], [195, 162], [143, 264], [245, 206], [205, 176]];
+  it('každý příklad se na malou plochu vejde celý, i s tlačítky', () => {
+    const bad = new Set<string>();
+    for (const topic of ALL) for (const f of facts(topic, 120)) {
+      const t = factTask(f);
+      const own = Array.from({ length: maxV(t) + 1 }, (_, v) => ({ ...initView(t), v })).filter((v) => t.mode !== 'times' || v.v > 0);
+      const plans = strategy(t).map((_, i) => cubesView(t, i + 1));
+      for (const [w, h] of PANELS) for (const v of [...own, ...plans]) {
+        const live = v.plan === 0;
+        if (live && h < 100) continue;
+        const s = fit(t, v, w, h, 'large', live);
+        const b = extentOf(s.sc)!;
+        const at = t.mode + ' ' + w + '×' + h;
+        if (b.x0 * s.k + s.tx < 0 || b.y0 * s.k + s.ty < 0 || b.x1 * s.k + s.tx > w + 0.5 || b.y1 * s.k + s.ty > h + 0.5) bad.add(at + ' přes okraj');
+        if (s.docked.some((d) => d.x < 0 || d.y < 0 || d.x + d.w > w || d.y + d.h > h)) bad.add(at + ' tlačítko přes okraj');
+        if (s.docked.some((d) => d.x < b.x1 * s.k + s.tx && d.x + d.w > b.x0 * s.k + s.tx && d.y < b.y1 * s.k + s.ty && d.y + d.h > b.y0 * s.k + s.ty)) bad.add(at + ' pod tlačítkem');
+        if (Math.min(...s.sc.cubes.map((c) => c.s)) * s.k < 5) bad.add(at + ' drobné kostky');
+      }
+    }
+    expect([...bad]).toEqual([]);
+  });
+});
 
 describe('příklady do miniher', () => {
   it('mají celý kladný výsledek a drží se vybraného oboru', () => {

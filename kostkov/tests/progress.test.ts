@@ -5,6 +5,7 @@ import { nextLevel, startLevel } from '../src/model/levels';
 import { dayOf, dueSkills, emptySave, newProfile, parseSave, practise, type Profile } from '../src/model/profile';
 import { advance, MAIN, progress, startSession, suggestion } from '../src/model/session';
 import { makeTask } from '../src/model/tasks';
+import type { Task } from '../src/model/types';
 import { seeded } from './util';
 
 const D = 20000;
@@ -77,56 +78,75 @@ describe('opakování a zvládnutí', () => {
 });
 
 describe('lekce', () => {
-  const play = (p: Profile, id: string, outcome: 'clean' | 'miss' | 'helped', seed = 3) => {
-    const rng = seeded(seed);
-    let s = startSession(lessonById(id)!, p, D, rng);
+  const play = (p: Profile, id: string, outcome: 'clean' | 'miss' | 'helped', hidden = false) => {
+    const rng = seeded(3);
+    let s = startSession(lessonById(id)!, p, D, rng, hidden);
     const tasks = [];
     while (s.task && tasks.length < 40) { tasks.push(s.task); s = advance(s, s.task.free ? 'helped' : outcome, p, rng); }
     return { tasks, end: s };
   };
-  it('všech 44 lekcí doběhne při každém průběhu', () => {
-    for (const l of LESSONS) for (const o of ['clean', 'miss', 'helped'] as const) {
-      const { tasks, end } = play(fresh(), l.id, o);
+  const show = (t: Task) => t.mode === 'cutShow' || t.mode === 'gridShow';
+  it('všech 44 lekcí doběhne při každém průběhu, s kostkami i bez', () => {
+    for (const l of LESSONS) for (const o of ['clean', 'miss', 'helped'] as const) for (const hidden of [false, true]) {
+      const { tasks, end } = play(fresh(), l.id, o, hidden);
       expect(end.task, l.id).toBeNull();
       expect(tasks.length, l.id).toBeLessThanOrEqual(12);
-      expect(tasks.filter((t) => !t.free && t.mode !== 'cutShow' && t.mode !== 'gridShow').length, l.id).toBeGreaterThanOrEqual(MAIN);
+      expect(tasks.filter((t) => !t.free && !show(t)).length, l.id).toBeGreaterThanOrEqual(MAIN);
     }
   });
-  it('volné hraní je jen u jedné lekce v kapitole a jen napoprvé', () => {
-    expect(play(fresh(), '4.2', 'clean').tasks[0].free).toBe(true);
-    expect(play(fresh(), '4.3', 'clean').tasks[0].free).toBe(false);
-    expect(play({ ...fresh(), explored: [4] }, '4.2', 'clean').tasks[0].free).toBe(false);
+  it('každá lekce začíná hraním, i když ji dítě už zná', () => {
+    for (const l of LESSONS) {
+      const free = play({ ...fresh(), lessons: { [l.id]: 3 }, guided: [l.id] }, l.id, 'clean').tasks.map((t) => t.free);
+      expect(free.indexOf(true), l.id).toBe(0);
+      expect(free.lastIndexOf(true), l.id).toBe(0);
+    }
   });
-  it('čistý průchod projde všemi úrovněmi a ukáže řez', () => {
-    const { tasks } = play({ ...fresh(), explored: [4] }, '4.3', 'clean');
-    expect(tasks.map((t) => t.level)).toEqual([1, 1, 2, 2, 3, 1, 3, 1]);
-    expect(tasks[5].mode).toBe('cutShow');
+  it('kostky zůstanou vidět v celé lekci, i při opakování a s uloženou vyšší úrovní', () => {
+    let p = fresh();
+    for (const l of LESSONS) p = practise(p, l.skill, l.id, 3, 'clean', D - 40, false);
+    for (const l of LESSONS) for (const o of ['clean', 'miss', 'helped'] as const) {
+      const { tasks } = play(p, l.id, o);
+      expect(tasks.some((t) => t.review), l.id).toBe(true);
+      expect(tasks.every((t) => t.level === 1), l.id).toBe(true);
+    }
+  });
+  it('po čisté úloze přijde jedno „ukaž to“ a jeden příběh', () => {
+    const { tasks } = play(fresh(), '4.3', 'clean');
+    expect(tasks.filter(show)).toHaveLength(1);
     expect(tasks.filter((t) => t.story)).toHaveLength(1);
+    expect(tasks).toHaveLength(1 + MAIN + 1);
+  });
+  it('výzva bez kostek začne zakrytím, čistým řešením dojde k zápisu a po dvou chybách kostky vrátí', () => {
+    const up = play(fresh(), '4.3', 'clean', true).tasks;
+    expect(up.every((t) => !t.free && !t.review)).toBe(true);
+    expect(up.filter((t) => !show(t)).map((t) => t.level)).toEqual([2, 2, 3, 3, 3]);
+    expect(play(fresh(), '4.3', 'miss', true).tasks.slice(0, 3).map((t) => t.level)).toEqual([2, 2, 1]);
   });
   it('kapitola 7 jde spustit hned s novým profilem', () => {
     expect(play(fresh(), '7.4', 'clean').tasks.length).toBeGreaterThan(MAIN);
   });
   it('přidá nejvýš dvě úlohy na zopakování', () => {
-    let p = { ...fresh(), explored: [7] };
+    let p = fresh();
     for (const [skill, lesson] of [['do10', '4.1'], ['osa', '3.1'], ['skok', '3.3']] as const) p = practise(p, skill, lesson, 1, 'clean', D - 5, false);
     expect(play(p, '7.1', 'clean').tasks.filter((t) => t.review)).toHaveLength(2);
   });
   it('po dvou nezvládnutých úlohách nabídne starší lekci', () => {
     const rng = seeded(1);
-    const p = { ...fresh(), explored: [4] };
+    const p = fresh();
     let s = startSession(lessonById('4.2')!, p, D, rng);
+    s = advance(s, 'helped', p, rng); // hraní se nepočítá
     s = advance(s, 'miss', p, rng);
     expect(suggestion(s)).toBeNull();
     s = advance(s, 'miss', p, rng);
     expect(suggestion(s)).toBe('4.1');
   });
   it('v lekci se úlohy neopakují zbytečně', () => {
-    const { tasks } = play({ ...fresh(), explored: [7] }, '7.4', 'clean');
+    const { tasks } = play(fresh(), '7.4', 'clean');
     const keys = tasks.filter((t) => t.mode === 'gridcut').map((t) => t.n.join());
     expect(new Set(keys).size).toBe(keys.length);
   });
   it('postup v lekci roste až do konce', () => {
-    const p = { ...fresh(), explored: [2] };
+    const p = fresh();
     const rng = seeded(5);
     let s = startSession(lessonById('2.3')!, p, D, rng);
     let last = -1;
@@ -154,7 +174,7 @@ describe('album', () => {
 describe('uložení', () => {
   it('záloha se obnoví beze změny', () => {
     let p = practise(fresh(), 'otoc', '7.1', 2, 'clean', D, false);
-    p = { ...p, lessons: { '7.1': 2 }, album: { rez: D }, explored: [7], modes: ['grid'] };
+    p = { ...p, lessons: { '7.1': 2 }, album: { rez: D }, modes: ['grid'] };
     const save = { ...emptySave(), profiles: [p], current: 'p' };
     expect(parseSave(JSON.stringify(save))).toEqual(save);
   });

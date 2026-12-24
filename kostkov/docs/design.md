@@ -8,25 +8,26 @@ Děti 6–9 let se mají naučit počítat přes představu, ne memorováním: j
 
 **Zadání:** hra pro vlastní děti doma; tablet i počítač, tablet musí fungovat samostatně; jedna stavebnice napříč hrou; první verze má všech 8 kapitol; každou kapitolu lze otevřít hned, bez dokazování. Dítě v prosinci 2026 počítá do 100 a zná násobky do 10, zatím pomalu.
 
-**Úspěch:** dítě vyřeší úlohu se zakrytými kostkami a na kostkách ukáže proč. **Neúspěch, i kdyby vše fungovalo:** hádá čísla kvůli odměně, nebo je ve stresu.
+**Úspěch:** dítě si s kostkami hraje, samo si všimne, jak čísla fungují, a na kostkách ukáže proč. Bez kostek to jednou zvládne taky, ale samo si řekne kdy. **Neúspěch, i kdyby vše fungovalo:** hádá čísla kvůli odměně, nebo je ve stresu.
 
 ## Jak se hraje
 
 **Jeden materiál:** kostka a tyč ze spojených kostek. Barva a vzor znamenají *část celku*, ne číslo. Pětku značí ryska na rámečku a ose, nikdy mezera uvnitř tyče.
 
-**Tři úrovně, pamatují se pro každou dovednost:**
-1. **Postav:** kostky jsou vidět, zápis vzniká vedle nich. Počet se vypíše až po odpovědi.
-2. **Představ si:** kostky zakryje krabice, dítě vidí jen změnu (tři odešly) a řekne, co je uvnitř. Pak se krabice zvedne. Hlavní mechanika pro představivost.
-3. **Zapiš:** jen čísla. Občas následuje „ukaž to“: dítě udělá řez, který zápisu odpovídá (8 + 5: pětku rozdělí na 2 a 3).
+**Kostky zůstávají vidět** (změněno 24. 12. 2026). Dřív je hra schovala po dvou správných odpovědích, tedy v každé lekci. Bylo to brzy a často a z hraní zbylo počítání příkladů. Teď platí:
+- **V lekci, při opakování i v minihrách** kostky leží na ploše celou dobu a dítě s nimi hýbe: přisouvá, ubírá, svazuje desítky, řeže. Zápis vzniká vedle nich, počet se vypíše až po odpovědi.
+- **Výzva „Zkusit to bez kostek“** je dobrovolná. Nabídne se po lekci, nejdřív druhý den, kdy dítě dovednost cvičí. Kostky v ní nejdřív zakryje krabice a dítě vidí jen změnu (tři odešly), po dvou čistých řešeních zbudou jen čísla. Dvě chyby po sobě kostky vrátí.
 
-Dvě správně bez nápovědy = o úroveň výš, dvě chyby po sobě = o úroveň níž.
-
-**Lekce, 3–5 minut:** napoprvé ukázka, pak 6 úloh (jedna s příběhem, obrázek je mimo plochu) a 1–2 úlohy na zopakování. V jedné lekci každé kapitoly je před úlohami ještě hraní nanečisto s jedním konkrétním cílem.
+**Lekce, 3–5 minut:**
+1. **Nejdřív si hraj.** Jeden cíl na kostkách, nic se nepíše a nejde to pokazit („Přidej jen tolik žlutých, aby byl první rámeček plný“). Když se to povede, hra jednou větou pojmenuje, co je na ploše vidět („V rámečku je 10 a zbyly 3“). Dítě tak na myšlenku přijde dřív, než ji uslyší. Hraní je na začátku každé lekce, pokaždé s jinými čísly, a jde přeskočit.
+2. **Ukázka**, sama jen napoprvé.
+3. **5 úloh**, jedna s příběhem (obrázek je mimo plochu). Po jedné čisté přijde „ukaž to“: dítě udělá řez, který zápisu odpovídá (8 + 5: pětku rozdělí na 2 a 3).
+4. **Nejvýš 2 úlohy na zopakování.**
 
 **Dítě vždycky ví, co se učí, co má vidět a co je cíl** (doplněno 22. 12. 2026, první verze to neříkala a dítě zadáním nerozumělo):
-- **Ukázka před lekcí:** „Naučíš se …“ a jeden vyřešený příklad ve třech krocích, tempo určuje dítě. Sama se otevře jen napoprvé, přeskočit jde hned, vrátit se k ní jde kdykoli tlačítkem „Ukázka“. Její čísla se v lekci hned neptají.
+- **Ukázka po hraní:** „Naučíš se …“ a jeden vyřešený příklad ve třech krocích, tempo určuje dítě. Sama se otevře jen napoprvé, přeskočit jde hned, vrátit se k ní jde kdykoli tlačítkem „Ukázka“. Její čísla se v lekci hned neptají.
 - **Zadání má dvě krátké části:** nahoře co je vidět, pod tím tučně co zjistit nebo udělat.
-- **Nic se neděje, dokud dítě čte.** Krabice se otevře až na klepnutí a hra předem řekne, že číslo se píše až potom.
+- **Nic se neděje, dokud dítě čte.** Krabice ve výzvě bez kostek se otevře až na klepnutí a hra předem řekne, že číslo se píše až potom.
 - **Věci vypadají podle toho, jak se jmenují.** Nůž je nakreslený jako nůž a klepnout jde i přímo na kostky, ne jen na tlačítko vedle nich.
 - **Po odpovědi jedna věta proč:** „9 + 1 = 10 a 10 + 6 = 16.“
 - **Na konci „Teď víš: …“**, stejná myšlenka jako v cíli, tentokrát jako závěr.
@@ -65,10 +66,10 @@ Odhad na ose se uzná i s malou odchylkou. Hra pak řekne „Skoro přesně“ a
 | 7 | Obdélníky | do 10 × 10 | otočení nic nemění, velký jde rozříznout | skupiny do obdélníku; otoč ho; ×3 a ×4; řez u pětky (×6, ×7); ×8 jako dvakrát ×4; ×9 jako ×10 bez jedné; čtverce |
 | 8 | Rozděl to | násobilka | dělení je obdélník s neznámou stranou | spravedlivé dělení; kolik skupin; chybějící strana; čtveřice příkladů; zbytek |
 
-Celkem 44 lekcí. Kapitoly 1–4 odhadem odpovídají 1. třídě, 5–6 druhé, 7–8 třetí. V kapitole 1 se kostky ukážou jen krátce, aby je dítě vidělo a nepočítalo; znovu si je ukáže, kolikrát chce.
+Celkem 44 lekcí. Kapitoly 1–4 odhadem odpovídají 1. třídě, 5–6 druhé, 7–8 třetí. V kapitole 1 je množství nad pět dvoubarevné, aby bylo „pět a kousek“ vidět na první pohled a dítě nemuselo počítat po jedné.
 
 - **Vše je otevřené od začátku.** Dítě otevře kteroukoli kapitolu i lekci, nic neodemyká ani nedokazuje. Mapa jen zvýrazní doporučený další krok. Když se dítě v lekci opakovaně zasekne, hra nabídne starší lekci, která pomůže; odmítnout jde jedním klepnutím.
-- **Zvládnuto** znamená aspoň jednu úlohu na úrovni 2 nebo 3 vyřešenou napoprvé a bez nápovědy, a to v jiný den, než se dovednost objevila poprvé. Vidět je to na mapě a v rodičovském koutku.
+- **Zvládnuto** znamená aspoň jednu úlohu ve výzvě bez kostek vyřešenou napoprvé a bez nápovědy, a to v jiný den, než se dovednost objevila poprvé. Kdo výzvu nechce, hraje dál a nic mu nechybí, jen stavba zůstane bez zeleně. Vidět je to na mapě a v rodičovském koutku.
 - **Opakování** sleduje 18 dovedností, ne lekce, v odstupech 1, 3, 7, 16 a 30 dní. Do lekce jdou nejvýš dvě, nejdéle čekající první. Opakuje se jen to, co už dítě hrálo; přeskočené kapitoly se nepřipomínají. Nezvládnutá úloha vrátí dovednost na další den.
 
 ## Minihry
@@ -85,7 +86,8 @@ Doplněno 22. 12. 2026 na přání: krátké hry na procvičení, ve kterých se
 | Kouzelný lektvar | složit množství z více surovin | kouzelník se zmenší | kotlík překypí | kouzlo |
 
 - **Kolo má pevný konec:** 6 příkladů, u lektvaru 4 recepty. Bez časovače, životů, skóre a sérií. Úspěch má být aspoň tak zábavný jako chyba, aby se nevyplácelo chybovat schválně.
-- **Chyba:** poprvé jen následek a nový pokus, podruhé se samy ukážou kostky se strategií, potřetí se příklad dořeší společně. U lektvaru kostky nejsou: dítě vidí součet, který namíchalo, a u použitých surovin i jejich výsledky.
+- **Kostky leží vedle děje pořád** (od 24. 12. 2026, dřív jen na tlačítko) a dítě s nimi hýbe samo. Jako pomoc se to nepočítá. U draka jsou v bublině, na kterou myslí. Tlačítko „Jak na to“ přidá strategii krok za krokem a to už pomoc je.
+- **Chyba:** poprvé jen následek a nový pokus, podruhé se ke kostkám sama přidá strategie, potřetí se příklad dořeší společně. U lektvaru kostky nejsou: dítě vidí součet, který namíchalo, a u použitých surovin i jejich výsledky.
 - **Příklady, které nevyšly,** se vrátí v některém dalším kole. Zmizí, jakmile vyjdou napoprvé. Rodič je vidí v koutku.
 - **Oddělené od lekcí.** Hry nemění úrovně, zvládnutí, opakování ani album. Jsou na procvičení, učí lekce.
 - **Drak je výběr ze čtyř možností,** jinde se odpověď staví nebo píše. Je to výjimka: házet jde jen něčím, co už na dece leží. Špatná jídla mají výsledky blízkých omylů a snězené jídlo zmizí, takže se hádáním dá projít nejvýš na tři pokusy.
@@ -118,7 +120,7 @@ Doplněno 22. 12. 2026: na telefonu byly kostky široké jen několik bodů a na
 
 ## Progres a odměny
 
-- **Mapa městečka Kostkov.** Každá lekce přidá stavbu z kostek, zvládnutí ji ozelení. Nic nechátrá ani nemizí.
+- **Mapa městečka Kostkov.** Každá lekce přidá stavbu z kostek, výzva bez kostek ji ozelení. Nic nechátrá ani nemizí.
 - **Album objevů, 16 obrázků** za myšlenku nebo vytrvalost, ne za rychlost: „Všechny cesty k sedmičce“, „Otočený obdélník“, „Opravená chyba“. Klepnutí objev znovu přehraje.
 - **Přirozený konec** po dvou lekcích: nabídka odpočinku a karta „Zkus doma“. Hrát dál jde.
 - **Záměrně chybí:** série dnů, životy, žebříčky, časový limit na odpověď, náhodné odměny, měna, upozornění.

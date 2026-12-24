@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { CHAPTERS, LESSONS } from '../src/content/chapters';
+import { LESSONS } from '../src/content/chapters';
 import { GUIDES } from '../src/content/guides';
 import { answerRight, answerWrong, fits, newPlayer, next, openLesson, playLesson, shown, type Shown } from './play';
 
@@ -32,12 +32,19 @@ for (const { id } of LESSONS) {
     test.skip(!/tablet|telefon/.test(info.project.name) && !SAMPLE.includes(id), 'jen na tabletu a telefonu');
     await newPlayer(page);
     await openLesson(page, id);
+    // napřed si dítě s kostkami pohraje, teprve potom přijde ukázka
+    expect((await shown(page)).free).toBe(true);
+    await fits(page);
+    await next(page);
     await walkGuide(page, id);
-    const tasks = await playLesson(page, async () => fits(page));
-    expect(tasks[0].free).toBe(CHAPTERS.some((c) => c.explore.lesson === id));
-    const levels = tasks.filter((t) => !t.free && !['gridShow', 'cutShow'].includes(t.mode)).map((t) => t.level);
-    expect(levels[0]).toBe(1);
-    expect(Math.max(...levels)).toBe(3);
+    const tasks = await playLesson(page, async (t) => {
+      await fits(page);
+      expect(t.level).toBe(1);
+      await expect(page.locator('.lid')).toHaveCount(0);
+      // v 1.2 leží na ploše místo kostek ruce, u počítání skupin se začíná s prázdnou
+      expect(await page.locator('.stage .world > *').count()).toBeGreaterThan(0);
+    });
+    expect(tasks.some((t) => t.free)).toBe(false);
     await expect(page.getByRole('heading', { name: 'Nová stavba stojí!' })).toBeVisible();
     await expect(page.locator('.learned')).toContainText(GUIDES[id].learned);
     // po obnovení stránky stavba zůstane
@@ -47,7 +54,7 @@ for (const { id } of LESSONS) {
   });
 }
 
-/** Přeskočí volné zkoumání a dojde k první úloze s číselnicí. */
+/** Přeskočí úvodní hraní a dojde k první úloze s číselnicí. */
 async function firstPad(page: Page): Promise<Shown> {
   for (let i = 0; i < 9; i++) {
     const t = await shown(page);
@@ -57,6 +64,44 @@ async function firstPad(page: Page): Promise<Shown> {
   }
   throw new Error('žádná úloha s číselnicí');
 }
+
+test('úvodní hraní: hra pozná, že se to povedlo, a řekne, co je vidět', async ({ page }) => {
+  await newPlayer(page);
+  await openLesson(page, '4.2');
+  const t = await shown(page);
+  expect(t.free).toBe(true);
+  await expect(page.locator('.dock .pass')).toBeVisible();
+  const done = () => page.locator('main.lesson').getAttribute('data-seen');
+  for (let i = 0; i < t.n[1]; i++) { expect(await done()).toBe('false'); await page.locator('[data-tap="add"]').click(); }
+  await expect(page.locator('.message.right')).toHaveText('Máš to! První žlutá doplnila desítku. Z ' + t.n[0] + ' a ' + t.n[1] + ' je 10 a ' + (t.n[1] - 1) + '.');
+  await fits(page);
+  // hrát jde dál a závěr nezmizí
+  await page.locator('[data-tap="sub"]').click();
+  await expect(page.locator('.message.right')).toBeVisible();
+  await page.locator('.dock .go').click();
+  await expect(page.locator('main.guide')).toBeVisible();
+});
+
+test('výzva bez kostek se nabídne až další den a zazelená stavbu', async ({ page }) => {
+  await newPlayer(page);
+  await openLesson(page, '7.2');
+  await playLesson(page);
+  await expect(page.locator('main.done')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Zkusit to bez kostek' })).toHaveCount(0);
+  // jako by se lekce hrála včera
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kostkov.v1')!);
+    for (const k of Object.values(s.profiles[0].skills) as { first: number }[]) k.first--;
+    localStorage.setItem('kostkov.v1', JSON.stringify(s));
+  });
+  await page.goto('./#/lekce/7.2');
+  await page.reload();
+  await playLesson(page);
+  await page.getByRole('button', { name: 'Zkusit to bez kostek' }).click();
+  const tasks = await playLesson(page, async () => fits(page));
+  expect(tasks.filter((t) => !['gridShow', 'cutShow'].includes(t.mode)).map((t) => t.level)).toEqual([2, 2, 3, 3, 3]);
+  await expect(page.getByRole('heading', { name: 'Stavba se zelená!' })).toBeVisible();
+});
 
 test('tři kroky chyby: důsledek, strategie, společné řešení a pozdější návrat', async ({ page }) => {
   await newPlayer(page);

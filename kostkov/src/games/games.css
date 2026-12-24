@@ -10,11 +10,17 @@
 .game .dock .row { justify-content: center; }
 .drak .dock:empty { display: none; }
 .drak { grid-template-rows: auto auto minmax(0, 1fr) auto; }
-.cubes { position: absolute; inset: 10px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding: 12px 18px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 5px var(--a); }
-.drak .cubes { left: 43%; }
-.cubes > p { font-size: 1.15rem; text-align: center; }
-.cubes .steps { min-height: 56px; }
-.cubes .stage { pointer-events: none; min-height: 0; }
+/* kostky leží vedle děje, na displeji nastojato nad ním */
+.with-cubes { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.cubes { position: relative; display: flex; flex-direction: column; gap: 4px; margin: 10px; padding: 8px 12px; border-radius: 18px; background: #fff; min-width: 0; min-height: 0; }
+.cubes > p { font-size: 1.1rem; text-align: center; }
+.cubes > .num { font-family: var(--font-num); font-size: 1.7rem; line-height: 1; text-align: center; white-space: nowrap; }
+.cubes .steps { flex: none; min-height: 0; justify-content: center; }
+.cubes .stage { flex: 1; width: 100%; height: auto; min-height: 0; }
+/* drak na příklad myslí: kostky jsou v jeho bublině nad dekou */
+.drak .with-cubes { display: block; position: relative; }
+.drak .steps-on > .num { display: none; }
+.drak .cubes { position: absolute; top: 0; left: 1%; right: 43%; bottom: 56%; border-radius: 34px; }
 
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pop { 0% { opacity: 0; transform: scale(0.3); } 70% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
@@ -208,16 +214,17 @@
 @media (max-width: 760px) {
   .game-cards, .setup { grid-template-columns: 1fr; }
 }
-/* nastojato leží jídlo pod drakem, kostky ho nesmí zakrýt */
 @media (orientation: portrait) {
-  .drak .cubes { left: 10px; bottom: 46%; }
+  .with-cubes, .drak .with-cubes { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .drak .with-cubes { grid-template-rows: minmax(0, 0.7fr) minmax(0, 1fr); }
+  .cubes, .drak .cubes { position: relative; inset: auto; order: -1; }
 }
 @media (max-width: 599px), (max-height: 499px) {
   .scene-box { padding: 0; }
   .game .ask h1 { font-size: 1.4rem; }
-  .cubes { inset: 6px; padding: 8px; gap: 4px; box-shadow: 0 0 0 4px var(--a); }
-  .cubes > p { font-size: 1rem; }
-  .cubes .steps { min-height: 0; justify-content: center; }
+  .cubes { margin: 6px; padding: 4px 6px; gap: 2px; }
+  .cubes > p { font-size: 0.95rem; line-height: 1.2; }
+  .cubes > .num { font-size: 1.3rem; }
   .game-cards { gap: 0.8rem; max-height: none; }
   .game-card { border-radius: 18px; }
   .game-card i { min-height: 130px; }
@@ -242,7 +249,8 @@
   /* drak nemá číselnici, scéna proto patří přes celou šířku; příklad je v bublině */
   .lesson.drak { grid-template: 'ask top' auto 'work work' minmax(0, 1fr) 'note note' auto / minmax(0, 1fr) 256px; }
   .lesson.drak .sum { display: none; }
-  .lesson.drak .cubes { left: 45%; }
+  .lesson.drak .with-cubes { display: grid; grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .lesson.drak .cubes { position: relative; inset: auto; order: -1; margin: 6px 0 6px 6px; border-radius: 18px; }
   .drak[data-phase='end'] { grid-template: 'ask top' auto 'work dock' minmax(0, 1fr) / minmax(0, 1fr) 256px; }
   /* suroviny vpravo, co už je v kotlíku, pod scénou */
   .lesson.lektvar { grid-template: 'ask top' auto 'work dock' minmax(0, 1fr) 'sum dock' auto 'note dock' auto / minmax(0, 1fr) 256px; }

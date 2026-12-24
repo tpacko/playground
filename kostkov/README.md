@@ -28,7 +28,7 @@ Postup se ukládá v zařízení. Stavitel s účtem ho má i v databázi: hra t
 
 ```
 npm run typecheck
-npm test                                  # úlohy, minihry, úrovně, opakování, záloha, účty
+npm test                                  # úlohy, úvodní hraní, minihry, úrovně, opakování, záloha, účty
 npx playwright install chromium webkit    # jen poprvé
 npm run e2e                               # celé lekce a minihry v prohlížeči: tablet, počítač, telefon a Safari
 ```
@@ -73,7 +73,7 @@ Náhledy ostatních větví databázi nemají a běží bez účtů.
 - `server/`: účty, jediná část hry, která běží na serveru. Tabulka je v `migrations/`.
 - `src/account.ts`: přihlášení v zařízení a posílání postupu. Slučování je v `src/model/merge.ts`, pravidla přezdívky a PINu v `src/model/account.ts`.
 - `src/model/`: úlohy, kontrola odpovědí, úrovně, opakování, ukládaný profil. Bez DOM.
-- `src/content/`: kapitoly a lekce, ukázky, texty, příběhy, album. Nová lekce je jeden záznam v `chapters.ts`, ukázka v `guides.ts` a stavba v `src/town/buildings.ts`.
+- `src/content/`: kapitoly a lekce, úvodní hraní, ukázky, texty, příběhy, album. Nová lekce je jeden záznam v `chapters.ts`, hraní v `toys.ts`, ukázka v `guides.ts` a stavba v `src/town/buildings.ts`.
 - `src/stage/`: `layout.ts` převede úlohu a stav na popis plochy, `fit.ts` ho usadí na displej, `Stage.tsx` ho vykreslí. `size.ts` drží zvolenou velikost kostek.
 - `src/offline.ts`: jestli jde hru z téhle adresy nainstalovat.
 - `src/games/`: minihry. `facts.ts` vybírá příklady, `round.ts` řídí kolo a tři stupně chyby, `play.tsx` je společný rám. Nová hra je jedna komponenta a záznam v `games.ts`.

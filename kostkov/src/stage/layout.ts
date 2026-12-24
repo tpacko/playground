@@ -1,4 +1,4 @@
-import { maxV } from '../model/tasks';
+import { maxV, mostOf } from '../model/tasks';
 import type { Mode, Task, View } from '../model/types';
 import {
   arrange, emptyScene, extent, framePos, frames, rod, upright, H, W, type Cube, type Part, type Scene,
@@ -109,7 +109,7 @@ const LAYOUT: Record<Mode, Layout> = {
       const first = Math.min(5, c);
       sc.hands.push({ id: 'h0', x: two ? 270 : 390, y: 40, up: first });
       if (two) sc.hands.push({ id: 'h1', x: 520, y: 40, up: c - 5 });
-      sc.lids.push({ id: 'l', x: 240, y: 20, w: 520, h: 270, closed });
+      if (t.level > 1) sc.lids.push({ id: 'l', x: 240, y: 20, w: 520, h: 270, closed });
       return;
     }
     if (v.plan > 0) {
@@ -126,12 +126,14 @@ const LAYOUT: Record<Mode, Layout> = {
     const x = mid(w * s);
     const y = 150 - (h * s) / 2;
     const split = c > 5 ? 5 : Math.ceil(c / 2);
+    // co je nad pět, je žluté, ať je „pět a kousek“ vidět na první pohled
+    const two = t.level === 3 || (t.level === 1 && arr === 1);
     ps.forEach(([px, py], i) => {
       const late = t.level === 3 && i >= split && v.step < 2 && !f.shown;
-      if (!late) sc.cubes.push({ id: 'c' + i, x: x + px * s, y: y + py * s, s, part: t.level === 3 && i >= split ? 1 : 0 });
+      if (!late) sc.cubes.push({ id: 'c' + i, x: x + px * s, y: y + py * s, s, part: two && i >= split ? 1 : 0 });
     });
     const closed = !f.shown && (t.level === 3 ? v.step === 1 || v.step >= 3 : v.step >= 1);
-    sc.lids.push({ id: 'l', x: lx, y: 20, w: lw, h: 270, closed });
+    if (t.level > 1) sc.lids.push({ id: 'l', x: lx, y: 20, w: lw, h: 270, closed });
   },
 
   compare(sc, t, v, f) {
@@ -248,10 +250,13 @@ const LAYOUT: Record<Mode, Layout> = {
       sc.lids.push({ id: 'l', x: x - 30, y: 146, w: total + 60, h: 108, closed: v.step >= 1 });
       return;
     }
-    const gap = v.open || f.given !== null ? 0 : 44;
+    // žluté se přidávají k modrým po jedné, mezera ukazuje, které ještě čekají
+    const near = v.open || f.given !== null ? b : t.level === 1 ? v.v : 0;
+    const gap = near === b ? 0 : 44;
     rod(sc, 'a', x - gap / 2, 150, s, a, 0);
-    rod(sc, 'b', x + a * s + gap / 2, 150, s, b, 1);
+    for (let i = 0; i < b; i++) sc.cubes.push({ id: 'b' + i, x: x + (a + i) * s + (i < near ? -gap : gap) / 2, y: 150, s, part: 1, wait: i >= near });
     if (f.given !== null) givenRod(sc, x, 230, s, f.given, 14);
+    if (t.level === 1) pile(sc, 90, 'cube', 'Dát žlutou k modrým');
   },
 
   missing(sc, t, v, f) {
@@ -277,12 +282,22 @@ const LAYOUT: Record<Mode, Layout> = {
     const [w, k] = t.n;
     const s = 54;
     const r = w - k;
-    const x = 90;
-    const moved = t.level === 1 ? v.step >= 1 || f.shown : v.step >= 2 || f.shown || t.level === 3;
+    const x = t.level === 1 ? 190 : 90;
+    const moved = v.step >= 2 || f.shown || t.level === 3;
     if (v.plan > 0) {
       for (let i = 0; i < r; i++) sc.cubes.push({ id: 'a' + i, ...framePos(i, 220, 130, s), s, part: 0 });
       const [ox, oy] = f.tall ? [220, 130 + Math.ceil(r / 5) * s + 34] : [600, 130];
       for (let i = 0; i < k; i++) sc.cubes.push({ id: 'a' + (r + i), x: ox + (i % 5) * s, y: oy + Math.floor(i / 5) * s, s, part: 1 });
+      return;
+    }
+    if (t.level === 1) {
+      const gone = f.shown || f.given !== null ? k : v.v;
+      for (let i = 0; i < w; i++) {
+        const out = i >= w - gone;
+        sc.cubes.push({ id: 'a' + i, x: x + i * s + (out ? (f.tall ? 34 : 110) : 0), y: out ? (f.tall ? 50 : 80) : 150, s, part: out ? 1 : 0, wait: !out && gone < maxV(t) });
+      }
+      if (f.given !== null) givenRod(sc, x, 236, s, f.given, 16);
+      sc.taps.push({ id: 'add', x: 24, y: 90, w: 104, h: 104, icon: 'minus', name: 'Odebrat kostku' }, { id: 'sub', x: 40, y: 210, w: 72, h: 72, icon: 'plus', name: 'Vrátit kostku' });
       return;
     }
     rod(sc, 'a', x, 150, s, r, 0);
@@ -305,6 +320,8 @@ const LAYOUT: Record<Mode, Layout> = {
 
   teen(sc, t, v, f) {
     const [u] = t.n;
+    // s kostkami je to totéž co přechod přes desítku, jen je první rámeček plný od začátku
+    if (t.level === 1) { LAYOUT.bridge(sc, { ...t, n: [10, u] }, v.plan > 0 ? { ...v, plan: 2 } : v, f); return; }
     const s = 50;
     const x = mid(s * (f.tall ? 5 : 10.6));
     frames(sc, 'f', x, 90, s, 2, 99, f.tall);
@@ -411,8 +428,9 @@ const LAYOUT: Record<Mode, Layout> = {
     const s = 56;
     const x = mid((a + d) * s);
     rod(sc, 'a', x, 90, s, a, 0);
-    rod(sc, 'b', x, 90 + s + 10, s, a, 1);
-    if (d) sc.cubes.push({ id: 'd', x: x + a * s + (v.plan > 1 ? 14 : 0), y: 90 + s + 10, s, part: 1 });
+    const set = t.level > 1 || f.shown || f.given !== null ? a + d : v.v;
+    for (let i = 0; i < a + d; i++) sc.cubes.push({ id: 'b' + i, x: x + i * s + (i === a && v.plan > 1 ? 14 : 0), y: i < set ? 90 + s + 10 : 262, s, part: 1, wait: i >= set });
+    if (t.level === 1) pile(sc, 90, 'cube', 'Dát žlutou pod modré');
     if (v.plan > 0) sc.slots.push({ id: 'q', x: x - 6, y: 84, w: (d ? a : Math.min(5, a)) * s + 12, h: 2 * s + 22, glow: true });
     if (t.level === 2) sc.lids.push({ id: 'l', x: x - 16, y: 90 + s + 2, w: (a + d) * s + 32, h: s + 24, closed: f.lid });
     if (f.given !== null) {
@@ -513,7 +531,7 @@ const LAYOUT: Record<Mode, Layout> = {
     const most = Math.max(size, t.n[3] + 1);
     // pět dvojic tlačítek se na šířku telefonu vedle sebe nevejde
     const five = f.docked && !f.tall && k > 4;
-    const s = f.tall ? Math.min(44, 300 / most) : five ? Math.min(44, 190 / most) : f.docked ? Math.min(44, 220 / most) : 30;
+    const s = f.tall ? Math.min(44, 300 / most) : five ? Math.min(44, 190 / most) : f.docked ? Math.min(44, 220 / most) : Math.min(30, 230 / mostOf(t));
     const long = f.tall ? 500 : five ? k * 124 : f.docked ? k * 184 : 900;
     const step = long / k;
     v.arr.forEach((n, i) => {
@@ -736,7 +754,8 @@ function jump(sc: Scene, t: Task, v: View, f: Flags, dir: 1 | -1) {
 function hundred(sc: Scene, t: Task, v: View, f: Flags) {
   const [n, d] = t.n;
   const s = 28;
-  const x = f.tall ? 250 : 90;
+  const hands = t.level === 1;
+  const x = f.tall ? 250 : hands ? 190 : 90;
   const y = 70;
   const goal = n + d;
   // přidané nebo odebrané kostky leží hned vedle, vpravo zbývá místo na odpověď dítěte
@@ -749,10 +768,12 @@ function hundred(sc: Scene, t: Task, v: View, f: Flags) {
   const lidOn = t.level === 2 && f.lid;
   const done = v.open || v.plan >= 2 || (v.plan === 1 && !cross) || (lidOn && v.step >= 2);
   const half = v.plan === 1 && cross;
+  /** kolik kostek už dítě přesunulo, celé desítky po tyčích */
+  const own = hands && f.given === null ? Math.min(k, v.v * (t.mode === 'tens' ? 10 : 1)) : 0;
   if (d > 0) {
-    const arrived = done ? k : half ? 10 - u : 0;
-    // desítka se sváže, až když je rámeček plný
-    const tens = done ? Math.floor(goal / 10) : half ? Math.floor(n / 10) + 1 : Math.floor(n / 10);
+    const arrived = done ? k : half ? 10 - u : own;
+    // desítka se sváže, až když je plná
+    const tens = Math.floor((n + arrived) / 10);
     // při přičítání celých desítek zůstávají jednotky na konci řady
     const shift = t.mode === 'tens' ? arrived : 0;
     const base = n - u;
@@ -764,11 +785,12 @@ function hundred(sc: Scene, t: Task, v: View, f: Flags) {
       const p = inside ? tenPos(slot, tens, x, y, s)
         : t.mode === 'tens' ? { x: out + Math.floor(j / 10) * (s + 7), y: y + (9 - (j % 10)) * s }
           : loose(i);
-      sc.cubes.push({ id: 'b' + j, ...p, s, part: 1 });
+      sc.cubes.push({ id: 'b' + j, ...p, s, part: 1, wait: hands && !inside });
     }
   } else {
-    const gone = done ? k : half ? u : 0;
-    const tens = half ? Math.floor(n / 10) : done ? Math.floor(goal / 10) : Math.floor(n / 10);
+    const gone = done ? k : half ? u : own;
+    // když jednotky dojdou, jedna tyč se rozváže
+    const tens = Math.floor((n - gone) / 10);
     for (let j = 0; j < n; j++) {
       // odebírá se od konce, u celých desítek z tyčí
       const order = t.mode === 'tens' ? (j < n - u ? n - u - 1 - j : 999) : n - 1 - j;
@@ -777,14 +799,22 @@ function hundred(sc: Scene, t: Task, v: View, f: Flags) {
       const p = taken
         ? t.mode === 'tens' ? { x: out + Math.floor(order / 10) * (s + 7), y: y + (order % 10) * s } : loose(order)
         : tenPos(place, tens, x, y, s);
-      sc.cubes.push({ id: 'a' + j, ...p, s, part: taken ? 1 : order < k && !lidOn && t.level !== 2 ? 1 : 0 });
+      const next = !taken && order < k;
+      sc.cubes.push({ id: 'a' + j, ...p, s, part: taken || (next && !lidOn && t.level !== 2) ? 1 : 0, wait: hands && next });
     }
   }
   if (t.level === 2) sc.lids.push({ id: 'l', x: x - 20, y: y - 20, w: Math.max(widthOf10(n, s), widthOf10(goal, s)) + 60, h: 320, closed: lidOn && v.step >= 1 });
   if (f.given !== null && t.level !== 2) {
-    const [gx, gy] = f.tall ? [x + 74, y + 10 * s + 30] : [730, 190];
+    const [gx, gy] = f.tall ? [x + 74, y + 10 * s + 30] : [hands ? 775 : 730, 190];
     base10(sc, 'g', cap(f.given, 99), gx, gy, 16, () => 2);
     sc.labels.push({ id: 'g', x: f.tall ? gx - 14 : gx, y: f.tall ? gy + 92 : 170, text: String(f.given), size: 32, part: 2, anchor: f.tall ? 'end' : 'start' });
+  }
+  if (hands) {
+    const what = t.mode === 'tens' ? 'tyč' : 'kostku';
+    sc.taps.push(d > 0
+      ? { id: 'add', x: 24, y: 90, w: 104, h: 104, icon: t.mode === 'tens' ? 'ten' : 'cube', part: 1, name: 'Přidat ' + what }
+      : { id: 'add', x: 24, y: 90, w: 104, h: 104, icon: 'minus', name: 'Odebrat ' + what });
+    sc.taps.push({ id: 'sub', x: 40, y: 210, w: 72, h: 72, icon: d > 0 ? 'minus' : 'plus', name: 'Vrátit ' + what });
   }
 }
 
@@ -885,8 +915,8 @@ const WAITING: Partial<Record<Mode, (c: Cube, tall: boolean) => boolean>> = {
 };
 
 function hotspot(sc: Scene, t: Task, tall: boolean) {
-  const wait = WAITING[t.mode];
-  const cubes = wait && sc.taps.length ? sc.cubes.filter((c) => wait(c, tall)) : [];
+  const wait = WAITING[t.mode === 'teen' ? 'bridge' : t.mode];
+  const cubes = sc.taps.length ? sc.cubes.filter((c) => (wait ? wait(c, tall) : c.wait)) : [];
   if (!cubes.length) return;
   const pad = 14;
   const x = Math.min(...cubes.map((c) => c.x)) - pad;
@@ -920,8 +950,7 @@ export function intro(t: Task): number[] {
     tens: [2200, 1000], ones: [2200, 1000], cross: [2200, 1000],
     times: [1500, 900], grid: [1900], turn: [1600, 1000], gridcut: [1700], deal: [1200, 900], family: [1500],
   };
-  if (t.mode === 'flash') return t.level === 1 ? [2600] : t.level === 2 ? [1300] : [1300, 700, 1300];
+  if (t.mode === 'flash') return t.level === 1 ? [] : t.level === 2 ? [1300] : [1300, 700, 1300];
   if (t.mode === 'build') return t.level === 1 ? [] : [t.level === 2 ? 2200 : 1300];
-  if (t.mode === 'take' && t.level === 1) return [900];
   return t.level === 2 ? l2[t.mode] ?? [] : [];
 }

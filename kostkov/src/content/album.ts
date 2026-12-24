@@ -37,20 +37,20 @@ export function discovered(p: Profile, s: Solved): string[] {
   const has = (m: Mode) => p.modes.includes(m);
   const hits: Record<string, boolean> = {
     pohled: clean && t.mode === 'flash' && t.level >= 2 && t.n[0] >= 4,
-    petka: clean && t.mode === 'flash' && t.level >= 2 && t.n[0] > 5 && t.n[1] === 1,
+    petka: clean && t.mode === 'flash' && t.n[0] > 5 && t.n[1] === 1,
     cesty: t.mode === 'ways' && t.n[0] === 7,
     sourozenci: has('join') && (has('take') || has('missing')),
     krabice: clean && t.level === 2 && ['join', 'take', 'missing', 'bridge', 'minus10', 'gridcut', 'times', 'cross'].includes(t.mode),
-    vzdalenost: clean && t.mode === 'dist' && t.level >= 2,
+    vzdalenost: clean && t.mode === 'dist',
     most: t.mode === 'cutShow' && t.n[2] > 0 && outcome !== 'miss',
-    dvojnik: clean && t.mode === 'doubles' && t.n[1] === 1 && t.level >= 2,
+    dvojnik: clean && t.mode === 'doubles' && t.n[1] === 1,
     svazek: clean && t.mode === 'bundle',
-    skoky: clean && t.mode === 'skip' && t.level >= 2,
+    skoky: clean && t.mode === 'skip',
     otoceny: clean && t.mode === 'turn',
     rez: t.mode === 'gridShow' && outcome !== 'miss',
-    devitka: clean && t.mode === 'gridcut' && t.n[2] === -1 && t.level >= 2,
-    ctverec: clean && t.mode === 'gridcut' && t.n[0] === t.n[1] && t.level >= 2,
-    strana: clean && (t.mode === 'side' || t.mode === 'family') && t.level >= 2,
+    devitka: clean && t.mode === 'gridcut' && t.n[2] === -1,
+    ctverec: clean && t.mode === 'gridcut' && t.n[0] === t.n[1],
+    strana: clean && (t.mode === 'side' || t.mode === 'family'),
     oprava: outcome === 'helped' && attempts === 2,
   };
   return DISCOVERIES.map((d) => d.id).filter((id) => hits[id] && p.album[id] === undefined);

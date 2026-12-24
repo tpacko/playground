@@ -125,7 +125,7 @@ export function Parent({ save, profile, accounts, change, update, go, install }:
         </section>
         <section>
           <h2>Jak pomoct</h2>
-          <p>Ptejte se: „Jak na to jdeš?“ nebo „Jak to vypadá v krabici?“ Odpověď je zajímavější než výsledek. Prsty jsou v pořádku. Rychlost hra neměří a nemusíte ji hlídat ani vy.</p>
+          <p>Ptejte se: „Jak na to jdeš?“ nebo „Ukážeš mi to na kostkách?“ Odpověď je zajímavější než výsledek. Prsty jsou v pořádku. Rychlost hra neměří a nemusíte ji hlídat ani vy.</p>
           <AccountSection profile={profile} accounts={accounts} />
           <h2>Nastavení</h2>
           <label class="switch"><input type="checkbox" checked={profile.sound} onChange={(e) => { const sound = e.currentTarget.checked; update((p) => ({ ...p, sound })); }} />Zvuky</label>
