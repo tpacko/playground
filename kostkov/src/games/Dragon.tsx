@@ -99,7 +99,7 @@ export function DragonGame(p: GameProps) {
       </g>
       <At x={770} y={374} s={0.94 + Math.min(round.at, 6) * 0.012}><Dragon key={round.at + '-' + round.tries + round.together} mood={act ? 'eats ' + act : round.verdict ? 'hungry' : ''} /></At>
       {act === 'low' && <g class="late-pop"><text class="num" x={560} y={306} font-size={38} fill="var(--ink)" transform="rotate(-8 560 306)">Krrr…</text></g>}
-      {act === 'high' && <g class="burp"><text class="num" x={496} y={186} font-size={52} fill="#b3261e" transform="rotate(-8 496 186)">Krk!</text></g>}
+      {act === 'high' && <g class="burp"><text class="num" x={470} y={262} font-size={52} fill="#b3261e" transform="rotate(-8 470 262)">Krk!</text></g>}
       {act === 'ok' && <><At x={606} y={176}><g class="puff"><path d="M0 0Q-50 -44 -124 -26Q-96 -12 -138 6Q-96 12 -118 36Q-50 40 0 0Z" fill="#ff8a2b" /><path d="M-8 0Q-40 -22 -80 -10Q-64 0 -80 14Q-40 22 -8 0Z" fill="#ffe27a" /></g></At><Burst x={700} y={190} /></>}
       {meals[i].map((m, id) => {
         if (gone.includes(id) || (round.together && id === right)) return null;
@@ -109,7 +109,7 @@ export function DragonGame(p: GameProps) {
           <g key={round.at + '-' + id} class={'food' + (h ? ' held' : '')} data-food={m.value} role="button" tabIndex={live ? 0 : -1} aria-label={'Hodit ' + m.value} transform={'translate(' + (x + (h?.x ?? 0)) + ' ' + (y + (h?.y ?? 0)) + ')'}
             onPointerDown={down(id)} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setHeld(null)}
             onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); hurl(id, x, y); } }}>
-            <rect x={-84} y={-40} width={168} height={110} rx={20} fill="transparent" />
+            <rect x={-84} y={-46} width={168} height={122} rx={20} fill="transparent" />
             {/* poprvé poskočí všechna jídla: jde je vzít a žádné z nich to nenapovídá */}
             <g class={!threw && live ? 'invite' : ''} style={{ animationDelay: 0.9 + id * 0.14 + 's' }}><g transform="translate(-36 14) scale(1.15)">{FOODS[m.food]()}</g></g>
             <Tag x={34} y={16} text={String(m.value)} size={34} />

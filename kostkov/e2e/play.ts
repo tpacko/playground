@@ -102,8 +102,10 @@ export async function playLesson(page: Page, onTask?: (t: Shown, i: number) => P
   throw new Error('Lekce neskončila');
 }
 
-/** Nic z obrazovky nesmí přetéct a na všechno se dá trefit prstem. Nabídky se na telefonu smějí posouvat (scroll). */
-export async function fits(page: Page, scroll = false) {
+/** Nic z obrazovky nesmí přetéct a na všechno se dá trefit prstem. Nabídky se na telefonu smějí posouvat (scroll). Plocha se po hlášce usadí až dalším snímkem, proto se chvilku čeká. */
+export const fits = (page: Page, scroll = false) => expect(() => fitsNow(page, scroll)).toPass({ timeout: 2000 });
+
+async function fitsNow(page: Page, scroll: boolean) {
   const r = await page.evaluate(() => {
     const small: string[] = [];
     for (const e of document.querySelectorAll('button, [data-tap], [data-knob], [data-food]')) {
@@ -114,8 +116,13 @@ export async function fits(page: Page, scroll = false) {
     const el = document.scrollingElement!;
     // telefon stránku, která přetekla, sám oddálí a innerWidth s ní naroste
     const width = document.documentElement.clientWidth;
-    const eq = document.querySelector('.eq')?.getBoundingClientRect();
-    return { small, over: el.scrollHeight - innerHeight, wide: el.scrollWidth - width, eqOut: eq ? eq.right > width || eq.left < 0 : false };
+    // příklad na displeji, postup u kostek ve svém rámečku
+    const eqOut = [...document.querySelectorAll('.eq')].some((e) => {
+      const b = e.getBoundingClientRect();
+      const room = e.closest('.cubes')?.getBoundingClientRect() ?? { left: 0, right: width };
+      return b.width > 0 && (b.right > room.right + 1 || b.left < room.left - 1);
+    });
+    return { small, over: el.scrollHeight - innerHeight, wide: el.scrollWidth - width, eqOut };
   });
   const phone = Math.min(page.viewportSize()!.width, page.viewportSize()!.height) < 600;
   expect({ ...r, over: scroll && phone ? 0 : r.over }).toEqual({ small: [], over: 0, wide: 0, eqOut: false });

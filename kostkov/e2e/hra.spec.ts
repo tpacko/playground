@@ -40,9 +40,10 @@ for (const { id } of LESSONS) {
     const tasks = await playLesson(page, async (t) => {
       await fits(page);
       expect(t.level).toBe(1);
-      await expect(page.locator('.lid')).toHaveCount(0);
-      // v 1.2 leží na ploše místo kostek ruce, u počítání skupin se začíná s prázdnou
-      expect(await page.locator('.stage .world > *').count()).toBeGreaterThan(0);
+      // otevřená krabice kostky jen ohraničuje (1.4), zavřená je schovává
+      await expect(page.locator('.lid.closed')).toHaveCount(0);
+      // u skupin a u stavění čísla se začíná s prázdnou plochou, kostky na ni dává dítě samo
+      expect(await page.locator('.stage .world > *, .stage [data-tap]').count()).toBeGreaterThan(0);
     });
     expect(tasks.some((t) => t.free)).toBe(false);
     await expect(page.getByRole('heading', { name: 'Nová stavba stojí!' })).toBeVisible();

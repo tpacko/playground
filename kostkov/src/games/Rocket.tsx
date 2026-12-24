@@ -57,7 +57,7 @@ function Hangar({ round, value, figure }: { round: Round; value: number; figure:
       </At>
       {friends.map((f, i) => <At key={f} x={90 + i * 92} y={350}><g class={'hopper friend' + i} style={{ '--hx': 410 - i * 92 + 'px', '--hy': seat + 'px' }}><Hero id={f} size={72} /></g></At>)}
       <At x={276} y={350}><g class="hopper" style={{ '--hx': '224px', '--hy': seat + 'px' }}><Hero id={figure} size={92} /></g></At>
-      {act === 'high' && <g class="late-pop"><At x={690} y={60}><text class="num" font-size={44} fill="var(--ink)" transform="rotate(-10)">Křach!</text></At></g>}
+      {act === 'high' && <g class="late-pop"><At x={206} y={84}><text class="num" font-size={44} fill="var(--ink)" transform="rotate(-10)">Křach!</text></At></g>}
       {act === 'ok' && <Burst x={500} y={220} />}
     </g>
   );

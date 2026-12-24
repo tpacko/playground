@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { discovered, DISCOVERIES } from '../src/content/album';
 import { LESSONS, lessonById, SKILL_NAMES } from '../src/content/chapters';
 import { nextLevel, startLevel } from '../src/model/levels';
-import { dayOf, dueSkills, emptySave, newProfile, parseSave, practise, type Profile } from '../src/model/profile';
+import { dayOf, dueSkills, emptySave, newProfile, parseSave, practise, setLevel, type Profile } from '../src/model/profile';
 import { advance, MAIN, progress, startSession, suggestion } from '../src/model/session';
 import { makeTask } from '../src/model/tasks';
 import type { Task } from '../src/model/types';
@@ -103,11 +103,12 @@ describe('lekce', () => {
   });
   it('kostky zůstanou vidět v celé lekci, i při opakování a s uloženou vyšší úrovní', () => {
     let p = fresh();
-    for (const l of LESSONS) p = practise(p, l.skill, l.id, 3, 'clean', D - 40, false);
+    for (const l of LESSONS) p = setLevel(practise(p, l.skill, l.id, 3, 'clean', D - 40, false), l.skill, 3);
     for (const l of LESSONS) for (const o of ['clean', 'miss', 'helped'] as const) {
       const { tasks } = play(p, l.id, o);
       expect(tasks.some((t) => t.review), l.id).toBe(true);
       expect(tasks.every((t) => t.level === 1), l.id).toBe(true);
+      expect(play(p, l.id, o, true).tasks[0].level, l.id).toBe(3);
     }
   });
   it('po čisté úloze přijde jedno „ukaž to“ a jeden příběh', () => {
