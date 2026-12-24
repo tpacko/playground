@@ -85,6 +85,23 @@ test('postup jde s dítětem na druhé zařízení a zpátky', async ({ page, co
   await other.context().close();
 });
 
+test('otevřená hra na druhém zařízení nový postup sama ukáže', async ({ page, context, browser }) => {
+  await connect(context);
+  await signUp(page, 'Táta');
+  await inTown(page);
+  await expect(page.locator('.version')).toHaveText(/^verze \d+$/);
+  const other = await device(browser, page);
+  await signIn(other, 'tata');
+  await inTown(other);
+  await other.goto('./#/kapitola/1');
+  await expect(other.locator('[data-lesson="1.1"]')).not.toHaveClass(/built/);
+  await openLesson(page, '1.1');
+  await playLesson(page);
+  await expect.poll(inAccount, { timeout: 15000 }).toEqual({ '1.1': 1 });
+  await expect(other.locator('[data-lesson="1.1"]')).toHaveClass(/built/, { timeout: 30000 });
+  await other.context().close();
+});
+
 test('obsazená přezdívka, špatný PIN i překlep poradí, co dál', async ({ page, context, browser }) => {
   await connect(context);
   await signUp(page, 'Kuba');

@@ -1,8 +1,21 @@
+import { execSync } from 'node:child_process';
 import preact from '@preact/preset-vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const git = (args: string) => execSync('git ' + args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+
+/** Číslo verze ve hře: kolik změn Kostkova je v gitu, takže s každým nasazením vzroste. */
+function version(): string {
+  try {
+    // servery si stahují jen poslední změnu, z té by vyšla vždycky jednička
+    if (git('rev-parse --is-shallow-repository') === 'true') git('fetch --unshallow --quiet');
+    return git('rev-list --count HEAD -- .');
+  } catch { return process.env.WORKERS_CI_COMMIT_SHA?.slice(0, 7) ?? '?'; }
+}
+
 export default defineConfig({
+  define: { __VERSION__: JSON.stringify(version()) },
   // relativní cesty, aby hra běžela z jakékoli podsložky hostingu
   base: './',
   plugins: [

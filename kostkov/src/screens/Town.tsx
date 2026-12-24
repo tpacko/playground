@@ -17,6 +17,9 @@ export function plots(p: Profile, chapter: number): Plot[] {
 /** Safari na iPadu a iPhonu nabídku instalace samo neukáže a data webu, který není na ploše, po čase maže. */
 const needsHomeScreen = () => isApple() && !isInstalled();
 
+/** doplní ho sestavení, viz vite.config.ts */
+declare const __VERSION__: string;
+
 interface TownProps { profile: Profile; go: (path: string) => void; install: (() => void) | null; stored: boolean }
 
 /** Město: osm čtvrtí, všechny otevřené. Zvýrazněná je jen doporučená. */
@@ -29,6 +32,7 @@ export function Town({ profile, go, install, stored }: TownProps) {
           <Figure id={profile.figure as FigureId} size={56} /><span>{profile.name}</span>
         </button>
         <h1>Kostkov</h1>
+        <small class="version">verze {__VERSION__}</small>
         <nav>
           {install && <button type="button" class="tool" onClick={install}>Přidat na plochu</button>}
           <button type="button" class="tool to-games" onClick={() => go('hry')}><Icon id="dice" />Hry</button>

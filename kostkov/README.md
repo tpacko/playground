@@ -39,7 +39,7 @@ Přehled všech podob úloh je při `npm run dev` na `/gallery.html`, jedna úlo
 
 ## Nasazení
 
-Web běží na Cloudflare Workers: statické soubory a malý server pro účty na adresách `/api/*`. Nastavení je ve `wrangler.jsonc`. Cloudflare sleduje větev `master`, spustí `npm test && npm run build` a složku `dist/` nahraje přes `npx wrangler deploy`. Testy v prohlížeči nasazení nezastaví.
+Web běží na Cloudflare Workers: statické soubory a malý server pro účty na adresách `/api/*`. Nastavení je ve `wrangler.jsonc`. Cloudflare sleduje větev `master`, spustí `npm test && npm run build` a složku `dist/` nahraje přes `npx wrangler deploy`. Testy v prohlížeči nasazení nezastaví. Číslo verze v menu vedle názvu je počet změn této složky v gitu, takže s každým nasazením vzroste. Podle něj poznáte, jestli má zařízení poslední verzi.
 
 Postup dětí bez účtu je uložený pod adresou webu. Po změně adresy (jméno ve `wrangler.jsonc`, subdoména účtu, vlastní doména) začnou od nuly, dokud se na novou nepřenese záloha z koutku pro rodiče.
 

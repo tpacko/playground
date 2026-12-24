@@ -7,6 +7,8 @@ import { MAX_PROFILES, readProfile, type Profile, type Save } from './model/prof
 const KEY = 'kostkov.ucty';
 /** chvíle klidu, po které se změna pošle, a odstup dalšího pokusu, když to nevyšlo */
 const QUIET = 3000, RETRY = 60000;
+/** jak často se otevřená hra podívá, jestli něco nepřibylo jinde */
+const LOOK = 15000;
 
 interface Link {
   token: string;
@@ -117,10 +119,11 @@ export function useAccounts(save: Save, change: (fn: (s: Save) => Save) => void)
     const back = () => { void sync(); };
     const seen = () => { if (!document.hidden) back(); else if (isDirty.current) void sync(true); };
     const other = (e: StorageEvent) => { if (e.key === KEY) setLinks(readLinks()); };
+    const look = setInterval(() => { if (!document.hidden && navigator.onLine) back(); }, LOOK);
     addEventListener('online', back);
     addEventListener('storage', other);
     document.addEventListener('visibilitychange', seen);
-    return () => { removeEventListener('online', back); removeEventListener('storage', other); document.removeEventListener('visibilitychange', seen); };
+    return () => { clearInterval(look); removeEventListener('online', back); removeEventListener('storage', other); document.removeEventListener('visibilitychange', seen); };
   }, [sync]);
 
   return useMemo<Accounts>(() => {

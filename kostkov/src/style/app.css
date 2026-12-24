@@ -51,6 +51,7 @@ button:disabled { cursor: default; }
 /* Město */
 .town { display: flex; flex-direction: column; }
 .town .top h1 { font-size: 2rem; }
+.version { align-self: center; color: var(--ink-soft); white-space: nowrap; }
 .who { display: flex; align-items: center; gap: 0.6rem; min-height: 60px; padding-right: 0.8rem; border-radius: 16px; font-family: var(--font-num); font-weight: 600; }
 .districts { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem 0.6rem; align-content: space-evenly; max-width: 1500px; width: 100%; margin: 0 auto; }
 .district { display: grid; justify-items: center; border-radius: 24px; padding: 0.3rem 0.3rem 0.7rem; }

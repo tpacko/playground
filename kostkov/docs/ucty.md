@@ -47,7 +47,7 @@ Kdo dnes staví?
 ## Ukládání a slučování
 
 - Zařízení zůstává první: hra ukládá do něj jako dosud a do účtu posílá změny na pozadí. Bez internetu počká. Chyba serveru hru nikdy nezastaví.
-- Posílá se chvíli po změně, při odchodu ze hry a po návratu internetu. Při otevření a výběru stavitele se postup z účtu načte.
+- Posílá se chvíli po změně, při odchodu ze hry a po návratu internetu. Při otevření, výběru stavitele a návratu do hry se postup z účtu načte, otevřená hra se podívá každých 15 sekund.
 - Postupy z více zařízení se slučují, nepřepisují:
   - dohrané lekce a hry: vyšší počet,
   - objevy, ukázky a podoby úloh: vše dohromady, u objevů dřívější den,
