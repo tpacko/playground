@@ -10,7 +10,7 @@ import { TOYS } from '../content/toys';
 import { aside, equation, strategy } from '../model/eq';
 import type { Outcome } from '../model/levels';
 import { practise, setLevel, type Profile } from '../model/profile';
-import { after, canDig, dig, poured, ready as dug, refill, ROCK, send, solve, startRoad, trouble, type From, type Road, type Verdict } from '../model/road';
+import { after, canDig, dig, poured, ready as dug, refill, ROADS, ROCK, send, solve, startRoad, trouble, type From, type Road, type Verdict } from '../model/road';
 import { advance, progress, startSession, suggestion, type Session } from '../model/session';
 import { act, check, initView, release, solvedView, stageValue } from '../model/tasks';
 import type { Task, View } from '../model/types';
@@ -59,7 +59,8 @@ export function LessonScreen({ lesson, hidden, profile, today, update, onDone, o
   const [voice, setVoice] = useState(hasVoice);
   const [helperOff, setHelperOff] = useState(false);
   // ukázka se napoprvé otevře sama, až když si dítě s kostkami pohraje, potom kdykoli tlačítkem
-  const [guide, setGuide] = useState<string | null>(null);
+  // cesta s dírami ukázku nemá, a tak starou plochu a číselnici dítě poprvé uvidí až ve výzvě bez kostek
+  const [guide, setGuide] = useState<string | null>(() => (hidden && ROADS.includes(lesson.id) && !profile.guided.includes(lesson.id) ? lesson.id : null));
   const found = useRef<string[]>([]);
   // když po nezdaru přibude úloha, dům se nesmí zmenšit
   const best = useRef(0);
@@ -363,7 +364,7 @@ export function LessonScreen({ lesson, hidden, profile, today, update, onDone, o
 
       <section class="ask" aria-live="polite">
         {tale && <StoryIcon id={tale.icon} />}
-        {won ? <div class="task sign"><p class="see">{play.message}</p><Eq toks={roadSum(task)} /></div> : <div class="task">{see && <p class="see">{tie(see)}</p>}<p class="do">{tie(todo)}</p>{advice && <p class="message">{advice}</p>}</div>}
+        {won ? <div class="task sign"><p class="see">{play.message}{!(profile.voice && voice) && ' ' + roadWhy(task)}</p><Eq toks={roadSum(task)} /></div> : <div class="task">{see && <p class="see">{tie(see)}</p>}<p class="do">{tie(todo)}</p>{advice && <p class="message">{advice}</p>}</div>}
         {road && !won && play.last && <p class="unseen">{play.last === 'loose' ? 'Moc místa.' : 'Málo místa.'}</p>}
         {voice && <button type="button" class="round" onClick={() => speak(won ? play.message + ' ' + roadWhy(task) : (advice ? text + ' ' + advice : text).replace('\n', ' '))} aria-label="Přečíst nahlas"><Icon id="sound" /></button>}
       </section>

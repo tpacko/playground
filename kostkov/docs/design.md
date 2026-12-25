@@ -25,9 +25,9 @@ Děti 6–9 let se mají naučit počítat přes představu, ne memorováním: j
 - **Žádné „Hotovo“.** Když už žádná kostka nemá kam jít, zvířátko vyjede. Málo místa: drcne do kostek. Moc místa: žuchne do díry. Přesně: dokutálí se k domku, který roste s každou úlohou.
 - **Po nezdaru** se kostky vrátí na vozík a díra zůstane, takže ji dítě opraví. Dokud hloubku nezmění, znovu se nesype: netrpělivé klepání nesmí brát pokusy. Hromádka, která nesedla, zešedne. Po žuchnutí do díry klepnutí na rýč zasypává a klepnutí do hlíny pod ním kope.
 - **Tři kroky:** Napodruhé se správná hloubka rozsvítí, napotřetí ji hra dokope a úloha se vrátí na konci lekce.
-- **Kde jde o chybějící část** (2.4, 4.1), se nekope, ale vybírá ze tří hromádek. Hromádka se neláme: buď sedne, nebo skočí zpátky.
+- **Kde jde o chybějící část** (2.4, 4.1), se nekope, ale vybírá ze tří hromádek. Hromádka se neláme: buď sedne, nebo skočí zpátky. Po dvou nezdarech zbude jen správná, třetí krok tu proto není.
 - **Příklad se ukáže až po projetí** a celý: 9 + 4 = 10 + 3 = 13. Při kopání by na něj dítě odpovídalo trojkou.
-- **Hraní na začátku** je stejná obrazovka jako úloha, jen se nehodnotí. Příběh, „ukaž to“ ani ukázka tu nejsou, příběhem je cesta sama. Výzva bez kostek zůstává s číselnicí.
+- **Hraní na začátku** je stejná obrazovka jako úloha, jen se nehodnotí. Příběh, „ukaž to“ ani ukázka tu nejsou, příběhem je cesta sama. Výzva bez kostek zůstává s číselnicí, a protože ji dítě vidí poprvé, začne ukázkou.
 
 **Lekce, 3–5 minut** (na cestě s dírami platí body 1, 3 a 4 bez příběhu a „ukaž to“):
 1. **Nejdřív si hraj.** Jeden cíl na kostkách, nic se nepíše a nejde to pokazit („Přidej jen tolik žlutých, aby byl první rámeček plný“). Když se to povede, hra jednou větou pojmenuje, co je na ploše vidět („V rámečku je 10 a zbyly 3“). Dítě tak na myšlenku přijde dřív, než ji uslyší. Hraní je na začátku každé lekce, pokaždé s jinými čísly, a jde přeskočit.

@@ -35,7 +35,7 @@ export function roadSum(t: Task): Tok[] {
   }
 }
 
-/** Totéž slovy, jen pro hlas: na displeji by to stálo třikrát. Platí při každém pořadí klepání. */
+/** Totéž slovy. Říká to hlas; napsané je to jen tam, kde hlas není. Platí při každém pořadí klepání. */
 export function roadWhy(t: Task): string {
   const [a, b] = t.n;
   switch (t.mode) {

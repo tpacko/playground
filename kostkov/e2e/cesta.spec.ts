@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerRight, answerWrong, digTo, fits, newPlayer, next, openLesson, playLesson, ride, shown } from './play';
+import { answerRight, answerWrong, digTo, fits, newPlayer, next, openHidden, openLesson, playLesson, ride, shown } from './play';
 
 const errors: string[] = [];
 test.beforeEach(({ page }) => {
@@ -186,4 +186,29 @@ test('druhý prst na díře při sypání rýč nezablokuje', async ({ page }) =
   await page.mouse.click(x, y);
   expect(await depth(page)).toBe(t.answer[0]);
   await answerRight(page, t);
+});
+
+test('výzva bez kostek po cestě začne napoprvé ukázkou a hraje se na číselnici', async ({ page }) => {
+  await newPlayer(page);
+  await openHidden(page, '4.3');
+  await expect(page.locator('main.guide')).toBeVisible();
+  const t = await shown(page);
+  expect(t.input).toBe('pad');
+  await answerRight(page, t);
+  await page.goto('./#/');
+  await openHidden(page, '4.3');
+  await shown(page);
+  await expect(page.locator('main.guide')).toHaveCount(0);
+});
+
+test('kde hlas není, stojí vysvětlení u příkladu', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(speechSynthesis, 'getVoices', { value: () => [] }); });
+  await newPlayer(page);
+  await openLesson(page, '2.5');
+  await shown(page);
+  await next(page);
+  const t = await shown(page);
+  await answerRight(page, t);
+  await expect(page.locator('.sign .see')).toContainText(t.n[0] + ' minus ' + t.n[1] + ' je ' + t.answer[0]);
+  await fits(page);
 });
