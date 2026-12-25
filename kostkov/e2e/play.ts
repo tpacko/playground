@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export interface Shown { mode: string; level: number; input: string; n: number[]; answer: number[]; free: boolean }
+export interface Shown { mode: string; level: number; input: string; n: number[]; answer: number[]; free: boolean; /** hromádky na výběr u cesty s dírou */ piles: number[] }
 
 export async function newPlayer(page: Page, name = 'Testík') {
   await page.goto('./');
@@ -31,7 +31,7 @@ export async function shown(page: Page): Promise<Shown> {
   await expect(main).toHaveAttribute('data-ready', 'true');
   const d = await main.evaluate((e) => ({ ...(e as HTMLElement).dataset }));
   const nums = (s?: string) => (s ?? '').split(',').map(Number);
-  return { mode: d.mode!, level: Number(d.level), input: d.input!, n: nums(d.n), answer: nums(d.answer), free: d.free === 'true' };
+  return { mode: d.mode!, level: Number(d.level), input: d.input!, n: nums(d.n), answer: nums(d.answer), free: d.free === 'true', piles: d.piles ? nums(d.piles) : [] };
 }
 
 const tap = async (page: Page, id: string, times: number) => {
@@ -64,8 +64,31 @@ async function type(page: Page, values: number[]) {
   await page.getByRole('button', { name: 'Potvrdit' }).click();
 }
 
+/** Cesta s dírami: vykope danou hloubku. */
+export async function digTo(page: Page, depth: number) {
+  const spade = page.locator('[data-knob="spade"]');
+  await spade.focus();
+  const now = Number(await spade.getAttribute('aria-valuenow'));
+  for (let i = 0; i < Math.abs(depth - now); i++) await page.keyboard.press(depth > now ? 'ArrowDown' : 'ArrowUp');
+  await expect(spade).toHaveAttribute('aria-valuenow', String(depth));
+}
+
+/** Vykope (nebo vybere hromádku) a sype, dokud mají kostky kam jít. Pak už zvířátko jede samo. */
+export async function ride(page: Page, t: Shown, answer: number) {
+  if (t.piles.length) { await page.locator('[data-tap="pile' + t.piles.indexOf(answer) + '"]').click(); return; }
+  await digTo(page, answer);
+  const main = page.locator('main.lesson');
+  await page.locator('[data-tap^="pile"]').first().click();
+  for (let i = 0; i < 5 && await main.getAttribute('data-ready') === 'true'; i++) {
+    const cube = page.locator('[data-tap^="stick"], [data-tap^="pile"]').first();
+    if (!(await cube.count())) break;
+    await cube.click();
+  }
+}
+
 export async function answerRight(page: Page, t: Shown) {
-  if (t.input === 'choice') { await page.locator('.choices button').nth(t.answer[0]).click(); }
+  if (t.input === 'road') await ride(page, t, t.answer[0]);
+  else if (t.input === 'choice') { await page.locator('.choices button').nth(t.answer[0]).click(); }
   else if (t.input === 'pad') await type(page, t.answer);
   else if (t.mode === 'ways') { for (let i = 1; i < t.n[0]; i++) await slide(page, i); }
   else if (t.mode === 'equalize') {
@@ -79,13 +102,14 @@ export async function answerRight(page: Page, t: Shown) {
   await expect(page.locator('main.lesson.right')).toBeVisible();
 }
 
-/** Schválně špatně: číselnice o jednu vedle. */
+/** Schválně špatně: o jednu vedle, na cestě jiná hromádka. */
 export async function answerWrong(page: Page, t: Shown) {
+  if (t.input === 'road') { await ride(page, t, t.piles.length ? t.piles.find((n) => n !== t.answer[0])! : t.answer[0] < 10 ? t.answer[0] + 1 : 9); return; }
   await type(page, t.answer.map((a) => a + 1));
 }
 
 /** Dál. Úvodní hraní jde i přeskočit. */
-export const next = (page: Page) => page.locator('.dock .go, .dock .pass').click();
+export const next = (page: Page) => page.locator('.dock .go, button.pass').click();
 
 /** Odehraje celou lekci bez chyby a vrátí, co v ní bylo. */
 export async function playLesson(page: Page, onTask?: (t: Shown, i: number) => Promise<void>): Promise<Shown[]> {

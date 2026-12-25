@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LESSONS } from '../src/content/chapters';
 import { TOYS } from '../src/content/toys';
+import { ROADS } from '../src/model/road';
 import { act, initView, makeTask } from '../src/model/tasks';
 import type { Task, View } from '../src/model/types';
 import { extentOf, fit, type Size } from '../src/stage/fit';
@@ -25,15 +26,17 @@ function reach(t: Task): View[] {
   return [...seen.values()];
 }
 
-const toys = LESSONS.flatMap((l) => Array.from({ length: 12 }, (_, i) => {
+// lekce s cestou si hrají na cestě, hlídá je road.test.ts
+const WITH_TOY = LESSONS.filter((l) => !ROADS.includes(l.id));
+const toys = WITH_TOY.flatMap((l) => Array.from({ length: 12 }, (_, i) => {
   const spec = TOYS[l.id].spec(seeded(i + 1));
   return { l, toy: TOYS[l.id], t: makeTask(spec, 1, l.skill, l.id, { free: true }) };
 }));
 const where = (t: Task) => t.lesson + ' ' + t.mode + ' ' + t.n.join(',');
 
 describe('hraní před lekcí', () => {
-  it('má ho každá lekce', () => {
-    expect(Object.keys(TOYS).sort()).toEqual(LESSONS.map((l) => l.id).sort());
+  it('má ho každá lekce, která nemá cestu', () => {
+    expect(Object.keys(TOYS).sort()).toEqual(WITH_TOY.map((l) => l.id).sort());
   });
   it('cíl není splněný od začátku a dá se k němu dojít', () => {
     for (const { toy, t } of toys) {

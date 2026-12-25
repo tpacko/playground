@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { LESSONS } from '../src/content/chapters';
 import { GUIDES } from '../src/content/guides';
+import { ROADS } from '../src/model/road';
 import { answerRight, answerWrong, fits, newPlayer, next, openLesson, playLesson, shown, type Shown } from './play';
 
 const errors: string[] = [];
@@ -32,18 +33,19 @@ for (const { id } of LESSONS) {
     test.skip(!/tablet|telefon/.test(info.project.name) && !SAMPLE.includes(id), 'jen na tabletu a telefonu');
     await newPlayer(page);
     await openLesson(page, id);
-    // napřed si dítě s kostkami pohraje, teprve potom přijde ukázka
+    // napřed si dítě s kostkami pohraje, teprve potom přijde ukázka; na cestě s dírami ukázka není
     expect((await shown(page)).free).toBe(true);
     await fits(page);
     await next(page);
-    await walkGuide(page, id);
+    if (!ROADS.includes(id)) await walkGuide(page, id);
     const tasks = await playLesson(page, async (t) => {
       await fits(page);
       expect(t.level).toBe(1);
       // otevřená krabice kostky jen ohraničuje (1.4), zavřená je schovává
       await expect(page.locator('.lid.closed')).toHaveCount(0);
       // u skupin a u stavění čísla se začíná s prázdnou plochou, kostky na ni dává dítě samo
-      expect(await page.locator('.stage .world > *, .stage [data-tap]').count()).toBeGreaterThan(0);
+      expect(await page.locator('.stage .world > *, .stage [data-tap], .road-scene .cube').count()).toBeGreaterThan(0);
+      expect(t.input === 'road').toBe(ROADS.includes(id));
     });
     expect(tasks.some((t) => t.free)).toBe(false);
     await expect(page.getByRole('heading', { name: 'Nová stavba stojí!' })).toBeVisible();
@@ -68,13 +70,14 @@ async function firstPad(page: Page): Promise<Shown> {
 
 test('úvodní hraní: hra pozná, že se to povedlo, a řekne, co je vidět', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
+  await openLesson(page, '5.5');
   const t = await shown(page);
   expect(t.free).toBe(true);
   await expect(page.locator('.dock .pass')).toBeVisible();
   const done = () => page.locator('main.lesson').getAttribute('data-seen');
-  for (let i = 0; i < t.n[1]; i++) { expect(await done()).toBe('false'); await page.locator('[data-tap="add"]').click(); }
-  await expect(page.locator('.message.right')).toHaveText('Máš to! První žlutá doplnila desítku. Z ' + t.n[0] + ' a ' + t.n[1] + ' je 10 a ' + (t.n[1] - 1) + '.');
+  const need = 10 - (t.n[0] % 10);
+  for (let i = 0; i < need; i++) { expect(await done()).toBe('false'); await page.locator('[data-tap="add"]').click(); }
+  await expect(page.locator('.message.right')).toContainText(t.n[0] + ' + ' + need + ' = ' + (t.n[0] + need) + ', to jsou samé celé tyče.');
   await fits(page);
   // hrát jde dál a závěr nezmizí
   await page.locator('[data-tap="sub"]').click();
@@ -106,7 +109,7 @@ test('výzva bez kostek se nabídne až další den a zazelená stavbu', async (
 
 test('tři kroky chyby: důsledek, strategie, společné řešení a pozdější návrat', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
+  await openLesson(page, '5.5');
   const t = await firstPad(page);
   const answer = String(t.answer[0]);
   const visible = () => page.locator('.write, .stage .num').allTextContents();
@@ -131,7 +134,7 @@ test('tři kroky chyby: důsledek, strategie, společné řešení a pozdější
 
 test('když se dítě zasekne, hra nabídne jednodušší lekci a jde to odmítnout', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
+  await openLesson(page, '5.5');
   for (let i = 0; i < 2; i++) {
     const t = await firstPad(page);
     for (let k = 0; k < 3; k++) { await shown(page); await answerWrong(page, t); }

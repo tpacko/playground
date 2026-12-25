@@ -112,7 +112,7 @@ describe('lekce', () => {
     }
   });
   it('po čisté úloze přijde jedno „ukaž to“ a jeden příběh', () => {
-    const { tasks } = play(fresh(), '4.3', 'clean');
+    const { tasks } = play(fresh(), '7.4', 'clean');
     expect(tasks.filter(show)).toHaveLength(1);
     expect(tasks.filter((t) => t.story)).toHaveLength(1);
     expect(tasks).toHaveLength(1 + MAIN + 1);

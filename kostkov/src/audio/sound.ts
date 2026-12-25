@@ -50,6 +50,10 @@ const SCALE = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880, 1047];
 
 /** Ťuknutí kostky. Výška roste s počtem, takže přidávání je i slyšet. */
 export const tap = (n = 0) => tone(SCALE[Math.max(0, Math.min(SCALE.length - 1, n))], 0, 0.14, 0.16);
+/** Kopání: s každou vrstvou o tón výš, o skálu to cinkne. */
+export const clink = () => { tone(1568, 0, 0.12, 0.09, 'sine'); tone(2093, 0.05, 0.18, 0.06, 'sine'); };
+/** Kostky dopadají jedna po druhé. */
+export const pour = (n: number) => { for (let i = 0; i < n; i++) tone(SCALE[Math.min(i, SCALE.length - 1)], 0.38 + i * 0.05, 0.1, 0.09); };
 export const right = () => [523, 659, 784].forEach((f, i) => tone(f, i * 0.09, 0.32, 0.14));
 /** Nevyšlo to: dva klidné tóny, žádný bzučák. */
 export const notYet = () => [330, 294].forEach((f, i) => tone(f, i * 0.14, 0.25, 0.1, 'sine'));

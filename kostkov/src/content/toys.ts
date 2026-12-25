@@ -43,6 +43,7 @@ const hops = (m: number): Toy => ({
   aha: ([, k, n]) => count(n, 'skok', 'skoky', 'skoků') + ' po ' + k + ' je ' + n * k + '.',
 });
 
+/** Lekce s cestou (ROADS) tu nejsou, hrají si na stejné cestě, na které jsou pak úlohy. */
 export const TOYS: Record<string, Toy> = {
   '1.1': {
     spec: () => t('build', 5, 1),
@@ -80,31 +81,11 @@ export const TOYS: Record<string, Toy> = {
     ask: () => 'Nůž rozdělí tyč na modrou a žlutou část.\nPosouvej ho a najdi tři různé řezy.',
     hit: ([n], v) => at(v.v > 0 && v.v < n, v.v), aha: ([n]) => 'Když modrých přibude, žlutých ubude. Dohromady je jich pořád ' + n + '.',
   },
-  '2.3': {
-    spec: (r) => t('join', int(r, 3, 6), int(r, 2, 4)),
-    ask: () => 'Vlevo jsou modré kostky, vpravo žluté.\nKlepáním z nich udělej jednu tyč.',
-    hit: ([, b], v) => at(v.v === b), aha: ([a, b]) => 'Ze dvou částí je jedna tyč. ' + a + ' a ' + b + ' je ' + (a + b) + '.',
-  },
-  '2.4': {
-    spec: (r) => { const w = int(r, 6, 10); return t('missing', w, w - int(r, 2, 4)); },
-    ask: () => 'Dolní tyč je kratší než horní.\nKlepáním ji dorovnej, ať jsou stejné.',
-    hit: ([w, a], v) => at(v.v === w - a), aha: ([w, a]) => 'Chyběly ' + (w - a) + '. ' + a + ' a ' + (w - a) + ' je ' + w + '.',
-  },
-  '2.5': {
-    spec: (r) => { const w = int(r, 7, 10); return t('take', w, int(r, 2, 4)); },
-    ask: ([w, k]) => 'Máš ' + cubes(w) + '.\nKlepáním ubírej, dokud jich nezbude ' + (w - k) + '.',
-    hit: ([, k], v) => at(v.v === k), aha: ([w, k]) => 'Odešly ' + k + ' a ' + plural(w - k, 'zbyla ', 'zbyly ', 'zbylo ') + (w - k) + '. Když je vrátíš, máš zase ' + w + '.',
-  },
 
   '3.1': {
     spec: () => t('where', 5, 10),
     ask: () => 'Cesta vede od 0 do 10.\nDojdi s figurkou přesně doprostřed.',
     hit: ([n], v) => at(v.v === n), aha: () => 'Od nuly je to 5 kroků a do deseti taky 5. Uprostřed bydlí 5.',
-  },
-  '3.2': {
-    spec: (r) => t('teen', 9, int(r, 2, 7)),
-    ask: ([, u]) => 'V prvním rámečku je 10 kostek.\nKlepáním přidávej žluté, až jich bude dohromady ' + (10 + u) + '.',
-    hit: ([, u], v) => at(v.v === u), aha: ([, u]) => '10 a ' + u + ' je ' + (10 + u) + '. Desítku nemusíš počítat znovu.',
   },
   '3.3': {
     spec: (r) => t('fwd', int(r, 5, 8), 0, 10),
@@ -127,30 +108,10 @@ export const TOYS: Record<string, Toy> = {
     hit: ([n], v) => at(Math.abs(v.v - n) <= 1), aha: ([n]) => 'Uprostřed mezi 10 a 20 bydlí ' + n + '.',
   },
 
-  '4.1': {
-    spec: (r) => t('pair10', int(r, 4, 8)),
-    ask: () => 'V rámečku je pár prázdných políček.\nKlepáním ho doplň, aby byl plný.',
-    hit: ([a], v) => at(v.v === 10 - a), aha: ([a]) => a + ' a ' + (10 - a) + ' je 10. Tyhle dvě k sobě patří.',
-  },
-  '4.2': {
-    spec: (r) => t('bridge', 9, int(r, 4, 7)),
-    ask: ([a, b]) => 'Máš ' + a + ' modrých a ' + b + ' žlutých.\nKlepáním je dej k sobě. Všimni si, co udělá první žlutá.',
-    hit: ([, b], v) => at(v.v === b), aha: ([a, b]) => 'První žlutá doplnila desítku. Z ' + a + ' a ' + b + ' je 10 a ' + (b - 1) + '.',
-  },
-  '4.3': {
-    spec: (r) => t('bridge', int(r, 7, 8), int(r, 5, 7)),
-    ask: ([a, b]) => 'Máš ' + a + ' modrých a ' + b + ' žlutých.\nPřidej jen tolik žlutých, aby byl první rámeček plný.',
-    hit: ([a], v) => at(v.v === 10 - a), aha: ([a, b]) => enough(10 - a) + '. V rámečku je 10 a ' + plural(b - 10 + a, 'zbyla ', 'zbyly ', 'zbylo ') + (b - 10 + a) + '.',
-  },
   '4.4': {
     spec: (r) => t('doubles', int(r, 5, 8), 1),
     ask: ([a]) => 'Nahoře je ' + a + ' modrých.\nKlepáním pod ně dej stejně žlutých, ani o jednu víc.',
     hit: ([a], v) => at(v.v === a), aha: ([a]) => a + ' a ' + a + ' jsou dvojčata. Je jich ' + 2 * a + '.',
-  },
-  '4.5': {
-    spec: (r) => t('minus10', int(r, 12, 16), 9),
-    ask: ([a]) => 'Máš ' + cubes(a) + '.\nKlepáním ubírej, dokud nezbude přesně 10.',
-    hit: ([a], v) => at(v.v === a - 10), aha: ([a]) => enough(a - 10) + '. ' + a + ' − ' + (a - 10) + ' = 10.',
   },
 
   '5.1': {

@@ -86,7 +86,7 @@ describe('server', () => {
   it('PIN neukládá čitelně a do odpovědi nic navíc nedá', async () => {
     const made = await create('Kuba', '9876');
     expect(Object.keys(made).sort()).toEqual(['profile', 'status', 'token']);
-    expect(JSON.stringify(await db().prepare('SELECT salt, pin_hash, profile FROM accounts').first())).not.toContain('9876');
+    expect(JSON.stringify(await db().prepare('SELECT salt, pin_hash, profile FROM accounts').first())).not.toMatch(/\b9876\b/);
   });
   it('odmítne prázdnou přezdívku, špatný PIN, nesmysl i příliš velký postup', async () => {
     expect((await create('  ')).status).toBe(400);

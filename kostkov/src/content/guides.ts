@@ -108,7 +108,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
   },
   '2.5': {
-    goal: 'zjistit, kolik zůstane, když něco odejde', learned: 'Minus znamená, že část odejde. Když se vrátí, máš zase celek.',
+    goal: 'zjistit, kolik zbude, když část ubereš', learned: 'Minus znamená, že z celku část ubereš.',
     spec: { mode: 'take', n: [8, 3] },
     frames: [
       f('Máme 8 kostek.', {}, [8]),
@@ -209,7 +209,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
   },
   '4.5': {
-    goal: 'odčítat přes desítku', learned: 'Nejdřív se vrátíš na deset, potom odebereš zbytek.',
+    goal: 'odčítat přes desítku', learned: 'Když kousek nestačí, rozlomíš desítku.',
     spec: { mode: 'minus10', n: [13, 5] },
     frames: [
       f('Máme 13 kostek a chceme jich 5 odebrat.', {}, [13, '−', 5]),

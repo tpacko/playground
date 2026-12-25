@@ -18,7 +18,18 @@ Děti 6–9 let se mají naučit počítat přes představu, ne memorováním: j
 - **V lekci, při opakování i v minihrách** kostky leží na ploše celou dobu a dítě s nimi hýbe: přisouvá, ubírá, svazuje desítky, řeže. Zápis vzniká vedle nich, počet se vypíše až po odpovědi.
 - **Výzva „Zkusit to bez kostek“** je dobrovolná. Nabídne se po lekci, nejdřív druhý den, kdy dítě dovednost cvičí. Kostky v ní nejdřív zakryje krabice a dítě vidí jen změnu (tři odešly), po dvou čistých řešeních zbudou jen čísla. Dvě chyby po sobě kostky vrátí.
 
-**Lekce, 3–5 minut:**
+**Cesta s dírami** (od 25. 12. 2026, lekce 2.3, 2.4, 2.5, 3.2, 4.1, 4.2, 4.3 a 4.5). Úlohy působily jako učebnice: číslo se napsalo do okénka a hra řekla, jestli sedí. V těchto lekcích se proto nic nepíše. Zvířátko jde domů po cestě s dírou, na vozíku má kostky a dítě pro ně kope.
+- **Dítě rozhodne dřív, než se kostky pohnou.** Vykope díru, teprve pak sype. Kdyby se nejdřív sypalo, stačilo by dokopat to, co trčí, a nebylo by co počítat. Po nezdaru už to dítě vidí, taková úloha se proto počítá jako zvládnutá s pomocí.
+- **Díra je sloupec, v hloubce deset je skála.** Plná díra je desítka, kterou dítě zná z kapitoly 5. Žlutá, která doplní modré do deseti, je vidět i tady a co se nevejde, trčí nad trávu.
+- **Jedno klepnutí má jeden význam:** kostky, na vozíku i trčící, jdou do první díry, kde je místo. Hromádku o hranu díry rozdělí samy. Na pořadí klepání nezáleží, správná hloubka vyjde vždycky a jiná nikdy (hlídají to testy).
+- **Žádné „Hotovo“.** Když už žádná kostka nemá kam jít, zvířátko vyjede. Málo místa: drcne do kostek. Moc místa: žuchne do díry. Přesně: dokutálí se k domku, který roste s každou úlohou.
+- **Po nezdaru** se kostky vrátí na vozík a díra zůstane, takže ji dítě opraví. Dokud hloubku nezmění, znovu se nesype: netrpělivé klepání nesmí brát pokusy. Hromádka, která nesedla, zešedne. Po žuchnutí do díry klepnutí na rýč zasypává a klepnutí do hlíny pod ním kope.
+- **Tři kroky:** Napodruhé se správná hloubka rozsvítí, napotřetí ji hra dokope a úloha se vrátí na konci lekce.
+- **Kde jde o chybějící část** (2.4, 4.1), se nekope, ale vybírá ze tří hromádek. Hromádka se neláme: buď sedne, nebo skočí zpátky.
+- **Příklad se ukáže až po projetí** a celý: 9 + 4 = 10 + 3 = 13. Při kopání by na něj dítě odpovídalo trojkou.
+- **Hraní na začátku** je stejná obrazovka jako úloha, jen se nehodnotí. Příběh, „ukaž to“ ani ukázka tu nejsou, příběhem je cesta sama. Výzva bez kostek zůstává s číselnicí.
+
+**Lekce, 3–5 minut** (na cestě s dírami platí body 1, 3 a 4 bez příběhu a „ukaž to“):
 1. **Nejdřív si hraj.** Jeden cíl na kostkách, nic se nepíše a nejde to pokazit („Přidej jen tolik žlutých, aby byl první rámeček plný“). Když se to povede, hra jednou větou pojmenuje, co je na ploše vidět („V rámečku je 10 a zbyly 3“). Dítě tak na myšlenku přijde dřív, než ji uslyší. Hraní je na začátku každé lekce, pokaždé s jinými čísly, a jde přeskočit.
 2. **Ukázka**, sama jen napoprvé.
 3. **5 úloh**, jedna s příběhem (obrázek je mimo plochu). Po jedné čisté přijde „ukaž to“: dítě udělá řez, který zápisu odpovídá (8 + 5: pětku rozdělí na 2 a 3).
@@ -32,7 +43,7 @@ Děti 6–9 let se mají naučit počítat přes představu, ne memorováním: j
 - **Po odpovědi jedna věta proč:** „9 + 1 = 10 a 10 + 6 = 16.“
 - **Na konci „Teď víš: …“**, stejná myšlenka jako v cíli, tentokrát jako závěr.
 
-**Chyba**, bez křížku a ztráty životů:
+**Chyba mimo cestu s dírami**, bez křížku a ztráty životů:
 1. **Důsledek odpovědi, ne správný výsledek.** Dítě opraví samo.
 2. **Strategie:** animace, např. dvě kostky přejdou do desítky, a k ní krátká rada. Zadání zůstává vidět.
 3. **Společně:** úloha se dořeší a vrátí se později.
@@ -148,5 +159,5 @@ Doplněno 22. 12. 2026: na telefonu byly kostky široké jen několik bodů a na
 - **Postup** je v zařízení. Mezi zařízeními ho přenáší [účet](ucty.md), jinak záloha do souboru. Safari maže data webů po 7 dnech bez návštěvy, [aplikace na ploše mají výjimku](https://webkit.org/tracking-prevention/), proto hra k instalaci vyzve. Postup ze Safari se na plochu sám nepřenese, proto je lepší přidat hru na plochu dřív, než dítě začne hrát. Dvě otevřená okna si postup předávají.
 - **Profily:** až 6, přezdívka a figurka. Rodičovský koutek (podržet 3 s) ukáže zvládnuté dovednosti, účet, velikost kostek, hraní bez internetu a zálohu.
 - **Málo čtení:** ovládání předvede animovaná ruka, cíl řekne krátký text a český hlas zařízení ho přečte. Bez českého hlasu zůstane jen text a úplný nečtenář pak potřebuje někoho vedle sebe.
-- **Odpověď** se staví nebo píše na velké číselnici, ne výběrem z možností. Jediná výjimka je minihra s drakem.
+- **Odpověď** se vykope, postaví nebo napíše na velké číselnici, ne výběrem z možností. Výjimky jsou minihra s drakem a hromádky v lekcích 2.4 a 4.1.
 - **Technika:** Vite, TypeScript, Preact, SVG, Pointer Events, Web Audio. Písma i zvuky jsou součástí hry.

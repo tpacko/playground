@@ -28,7 +28,7 @@ function CubeSize() {
         {SIZES.map((s) => <button type="button" key={s} role="radio" aria-checked={s === size} class="big" onClick={() => { setCubeSize(s); setSize(s); }}>{SIZE_NAMES[s]}</button>)}
       </div>
       <div class="size-demo"><Stage fit size={size} task={task} view={initView(task)} live={false} demo={false} label="Ukázka velikosti kostek" /></div>
-      <p class="hint">Platí jen pro tohle zařízení. Největší kostky vyplní celou plochu.</p>
+      <p class="hint">Platí jen pro tohle zařízení. Největší kostky vyplní celou plochu. V lekcích, kde se kopou díry, se velikost řídí displejem.</p>
     </>
   );
 }

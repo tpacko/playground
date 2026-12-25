@@ -17,8 +17,8 @@ export type SkillId =
   | 'do10' | 'pres10' | 'minus10' | 'desitky' | 'scit100'
   | 'x2510' | 'otoc' | 'x34' | 'x6789' | 'deleni';
 
-/** pad = číselnice, stage = odpovědí je stavba na ploše, choice = tři tlačítka */
-export type Input = 'pad' | 'stage' | 'choice';
+/** pad = číselnice, stage = odpovědí je stavba na ploše, choice = tři tlačítka, road = cesta s dírami (model/road.ts) */
+export type Input = 'pad' | 'stage' | 'choice' | 'road';
 
 export interface Task {
   mode: Mode;
@@ -33,6 +33,8 @@ export interface Task {
   review: boolean;
   /** volné zkoumání: nic se nehodnotí */
   free: boolean;
+  /** hromádky na výběr u cesty s dírou, po chybě se vrátí stejné */
+  piles?: number[];
 }
 
 /** Stav plochy během jedné úlohy. */

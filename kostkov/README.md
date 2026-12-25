@@ -20,7 +20,7 @@ npm run server     # sestavená hra i s účty, http://localhost:4190, databáze
 
 **Tablet nebo telefon samostatně:** obsah `dist/` nahrajte na libovolný statický hosting s https. Pak na iPadu a iPhonu Sdílet, Přidat na plochu; na Androidu Přidat na plochu přímo ve hře. Na iPadu a iPhonu to udělejte dřív, než dítě začne hrát: postup ze Safari se na plochu sám nepřenese, jen přes účet nebo zálohu. Na čistě statickém hostingu hra běží bez účtů.
 
-**Kostky jsou moc malé nebo velké:** koutek pro rodiče (podržet tři sekundy), Velikost kostek. Platí pro každé zařízení zvlášť.
+**Kostky jsou moc malé nebo velké:** koutek pro rodiče (podržet tři sekundy), Velikost kostek. Platí pro každé zařízení zvlášť. V lekcích s cestou se velikost řídí displejem.
 
 Postup se ukládá v zařízení. Stavitel s účtem ho má i v databázi: hra tam změny posílá na pozadí a slučuje je s tím, co přišlo odjinud. Účet se zakládá PINem u nového stavitele, u dosavadního v koutku pro rodiče (podržet tři sekundy). Tam jde také změnit PIN a uložit zálohu do souboru.
 
@@ -28,7 +28,7 @@ Postup se ukládá v zařízení. Stavitel s účtem ho má i v databázi: hra t
 
 ```
 npm run typecheck
-npm test                                  # úlohy, úvodní hraní, minihry, obchod, úrovně, opakování, záloha, účty
+npm test                                  # úlohy, cesta s dírami, úvodní hraní, minihry, obchod, úrovně, opakování, záloha, účty
 npx playwright install chromium webkit    # jen poprvé
 npm run e2e                               # celé lekce, minihry a obchod v prohlížeči: tablet, počítač, telefon a Safari
 ```
@@ -73,8 +73,9 @@ Náhledy ostatních větví databázi nemají a běží bez účtů.
 - `server/`: účty, jediná část hry, která běží na serveru. Tabulka je v `migrations/`.
 - `src/account.ts`: přihlášení v zařízení a posílání postupu. Slučování je v `src/model/merge.ts`, pravidla přezdívky a PINu v `src/model/account.ts`.
 - `src/model/`: úlohy, kontrola odpovědí, úrovně, opakování, ukládaný profil. Bez DOM.
-- `src/content/`: kapitoly a lekce, úvodní hraní, ukázky, texty, příběhy, album. Nová lekce je jeden záznam v `chapters.ts`, hraní v `toys.ts`, ukázka v `guides.ts` a stavba v `src/town/buildings.ts`.
+- `src/content/`: kapitoly a lekce, úvodní hraní, ukázky, texty, příběhy, album. Nová lekce je jeden záznam v `chapters.ts`, hraní v `toys.ts` (lekce s cestou ho nemají), ukázka v `guides.ts` a stavba v `src/town/buildings.ts`.
 - `src/stage/`: `layout.ts` převede úlohu a stav na popis plochy, `fit.ts` ho usadí na displej, `Stage.tsx` ho vykreslí. `size.ts` drží zvolenou velikost kostek.
+- `src/road/`: cesta s dírami, na které se hrají lekce z `ROADS` v `src/model/road.ts`. Pravidla jsou v tom modelu, `place.ts` počítá rozměry, `RoadPlay.tsx` kreslí a věty jsou v `src/content/road.ts`.
 - `src/offline.ts`: jestli jde hru z téhle adresy nainstalovat.
 - `src/games/`: minihry. `facts.ts` vybírá příklady, `round.ts` řídí kolo a tři stupně chyby, `play.tsx` je společný rám. Nová hra je jedna komponenta a záznam v `games.ts`.
 - `src/screens/`: stavitelé, město, lekce, hry, album, koutek pro rodiče.

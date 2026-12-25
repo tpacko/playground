@@ -30,7 +30,7 @@ test('druhé otevřené okno nepřepíše postup prvního', async ({ page, conte
 
 test('dvojklik ani držený Enter neodešlou víc, než dítě chtělo', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
+  await openLesson(page, '5.5');
   await shown(page);
   await page.locator('.dock .pass').dblclick();
   await expect(page.locator('main.guide')).toBeVisible();
@@ -88,7 +88,7 @@ test('dělení se zbytkem: potvrzení přejde na druhé okénko', async ({ page 
 
 test('horní řada české klávesnice píše číslice', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
+  await openLesson(page, '5.5');
   await until(page, (x) => x.input === 'pad');
   await page.evaluate(() => {
     for (const [key, code] of [['+', 'Digit1'], ['ě', 'Digit2']]) dispatchEvent(new KeyboardEvent('keydown', { key, code, bubbles: true }));
@@ -141,7 +141,7 @@ test('tlačítko zpět: z lekce do kapitoly, z ní do města, z objevu do alba',
 
 test('ukázka se napoprvé otevře sama po hraní, podruhé jen tlačítkem, a úloha pod ní zůstane', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
+  await openLesson(page, '5.5');
   await expect(page.locator('main.lesson[data-free="true"]')).toBeVisible();
   await expect(page.locator('main.guide')).toHaveCount(0);
   await shown(page);
@@ -150,7 +150,7 @@ test('ukázka se napoprvé otevře sama po hraní, podruhé jen tlačítkem, a �
   const t = await until(page, (x) => x.input === 'pad');
   await page.keyboard.type('1');
   await page.getByRole('button', { name: 'Ukázka' }).click();
-  await expect(page.locator('.guide .goal')).toContainText('přičítat k devítce');
+  await expect(page.locator('.guide .goal')).toContainText('počítat přes další desítku');
   // psaní na klávesnici se do úlohy pod ukázkou nedostane
   await page.keyboard.type('7');
   await page.locator('.guide .skip').click();
@@ -184,19 +184,22 @@ test('krabice ve výzvě bez kostek se otevře, až když si o to dítě řekne'
 
 test('po správné odpovědi hra řekne, proč to vyšlo', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
-  const t = await until(page, (x) => x.mode === 'bridge' && x.n[1] > 1);
+  await openLesson(page, '5.5');
+  const t = await until(page, (x) => x.mode === 'cross' && x.n[1] > 0);
   await answerRight(page, t);
-  await expect(page.locator('.message.right')).toContainText('9 + 1 = 10 a 10 + ' + (t.n[1] - 1) + ' = ' + (9 + t.n[1]) + '.');
+  const [a, b] = t.n;
+  const first = 10 - (a % 10);
+  await expect(page.locator('.message.right')).toContainText(a + ' + ' + first + ' = ' + (a + first) + ' a ' + (a + first) + ' + ' + (b - first) + ' = ' + (a + b) + '.');
 });
 
 test('klepnutí přímo na žluté kostky je přesune stejně jako tlačítko', async ({ page }) => {
   await newPlayer(page);
-  await openLesson(page, '4.2');
-  const t = await until(page, (x) => x.mode === 'bridge' && x.level === 1 && x.n[1] > 1);
+  await openLesson(page, '5.5');
+  const t = await until(page, (x) => x.mode === 'cross' && x.n[1] > 1);
   await page.locator('[data-hot="add"]').click();
   await page.locator('[data-hot="add"]').click();
-  await expect(page.locator('.eq.small')).toContainText(t.n[1] === 2 ? '10' : '1');
+  const ten = (Math.floor(t.n[0] / 10) + 1) * 10;
+  await expect(page.locator('.eq.small')).toContainText(String(Math.min(ten, t.n[0] + 2)));
   for (let i = 2; i < t.n[1]; i++) await page.locator('[data-hot="add"]').click();
   // všechny jsou přesunuté, není na co klepat
   await expect(page.locator('[data-hot="add"]')).toHaveCount(0);
